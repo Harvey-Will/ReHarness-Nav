@@ -1,0 +1,7 @@
+# Local experiments and runtime files
+artifacts/
+*.log
+*.pid
+.env
+.venv/
+__pycache__/
