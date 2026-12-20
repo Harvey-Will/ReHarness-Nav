@@ -36,7 +36,7 @@ We evaluate harness evolution with **DeepSeek-V4.1-Flash-1017** on OpenNav-100, 
 
 ## Release
 
-Following the preprint release, we will progressively publish the implementation, evolved harness configurations, and evaluation scripts in this repository.
+Following the preprint release, we will progressively publish the ReHarness-Nav framework, the initial navigation harness H0, example configurations, and tools for evaluation, replay, and analysis.
 
 ---
 
