@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 252" width="1200" height="252" role="img" aria-label="ReHarness-Nav: Frozen Models. Evolving Harnesses.">
+  <!-- Crisp academic paper plate (legible in both GitHub light and dark modes) -->
+  <rect x="0.5" y="0.5" width="1199" height="251" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Editorial journal masthead double hairline -->
+  <line x1="48" y1="24" x2="1152" y2="24" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="48" y1="28.5" x2="1152" y2="28.5" stroke="#CBD5E1" stroke-width="0.75"/>
+
+  <!-- Right decorative viewport: minimalist floorplan + evolving closed-loop trajectory -->
+  <rect x="772" y="44" width="380" height="186" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="796" y1="48" x2="796" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="824" y1="48" x2="824" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="852" y1="48" x2="852" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="880" y1="48" x2="880" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="908" y1="48" x2="908" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="936" y1="48" x2="936" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="964" y1="48" x2="964" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="992" y1="48" x2="992" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="1020" y1="48" x2="1020" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="1048" y1="48" x2="1048" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="1076" y1="48" x2="1076" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="1104" y1="48" x2="1104" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="1132" y1="48" x2="1132" y2="226" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="776" y1="66" x2="1148" y2="66" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="776" y1="94" x2="1148" y2="94" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="776" y1="122" x2="1148" y2="122" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="776" y1="150" x2="1148" y2="150" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="776" y1="178" x2="1148" y2="178" stroke="#EDF2F7" stroke-width="0.8"/>
+  <line x1="776" y1="206" x2="1148" y2="206" stroke="#EDF2F7" stroke-width="0.8"/>
+
+  <!-- Floorplan walls (muted architectural slate) -->
+  <g fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="square">
+    <path d="M 796 188 L 796 64 L 1128 64 L 1128 188 L 796 188"/>
+    <line x1="956" y1="64" x2="956" y2="100"/>
+    <line x1="956" y1="140" x2="956" y2="188"/>
+    <line x1="876" y1="64" x2="876" y2="122"/>
+    <line x1="1044" y1="126" x2="1044" y2="188"/>
+  </g>
+
+  <!-- Rejected earlier trajectory branch (warm ochre dashed) -->
+  <path d="M 824 156 C 852 156, 868 140, 898 143 C 920 145, 930 162, 940 158" fill="none" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4,3.5" opacity="0.75"/>
+  <circle cx="940" cy="158" r="2.8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+
+  <!-- Evolved smooth A* trajectory (muted teal to deep slate blue) -->
+  <path d="M 824 156 L 904 156 L 934 120 L 1008 120 L 1058 92" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Start pose and waypoints -->
+  <circle cx="824" cy="156" r="4.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+  <circle cx="904" cy="156" r="3.2" fill="#0F766E"/>
+  <circle cx="934" cy="120" r="3.2" fill="#0F766E"/>
+  <circle cx="1008" cy="120" r="3.2" fill="#1D4ED8"/>
+
+  <!-- Active goal region and STOP marker -->
+  <circle cx="1058" cy="92" r="15" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1" stroke-dasharray="3,2.5"/>
+  <circle cx="1058" cy="92" r="4.8" fill="#1D4ED8"/>
+
+  <!-- Quiet mathematical annotations inside floorplan -->
+  <text x="815" y="177" font-family="Georgia, 'Times New Roman', Times, serif" font-style="italic" font-size="11.5" fill="#334155">H<tspan dy="2.5" font-size="8" font-style="normal">0</tspan></text>
+  <text x="928" y="177" font-family="Georgia, 'Times New Roman', Times, serif" font-style="italic" font-size="11" fill="#B45309">R<tspan dy="2.5" font-size="8">t</tspan></text>
+  <text x="1080" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">STOP</text>
+  <text x="962" y="216" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#64748B">CLOSED-LOOP TRAJECTORY  ·  EVOLVING HARNESS</text>
+
+  <!-- Main Masthead Typography (Left) -->
+  <text x="48" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2" fill="#64748B">EMBODIED RECURSIVE SELF-IMPROVEMENT</text>
+  <text x="48" y="116" font-family="Georgia, 'Times New Roman', Times, serif" font-size="48" font-weight="700" fill="#0F172A">ReHarness-Nav</text>
+  <text x="48" y="150" font-family="Georgia, 'Times New Roman', Times, serif" font-style="italic" font-size="20" fill="#0F766E">Frozen Models. Evolving Harnesses.</text>
+  <text x="48" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#334155">Recursive Self-Improvement of Executable Navigation Harnesses for Frozen VLMs</text>
+
+  <!-- Bottom rule and typographic metadata strip -->
+  <line x1="48" y1="204" x2="736" y2="204" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="48" y="227" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#334155">v0.1.0</text>
+  <text x="104" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">·   MIT License   ·   Python 3.11+   ·   arXiv Preprint (cs.RO, submitted)</text>
+</svg>

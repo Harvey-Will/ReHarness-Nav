@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 192" width="1200" height="192" role="img" aria-label="ReHarness-Nav key OpenNav-100 results: 22% to 41% reasoning off, 35% to 53% high reasoning, 84.0% cross-model transfer">
+  <!-- Crisp academic paper plate -->
+  <rect x="0.5" y="0.5" width="1199" height="191" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Subtle column hairlines -->
+  <line x1="400" y1="26" x2="400" y2="166" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="800" y1="26" x2="800" y2="166" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Column 1: Reasoning OFF (4 rounds) -->
+  <g transform="translate(36, 38)">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.9" fill="#64748B">REASONING OFF  ·  4 RSI ROUNDS</text>
+    <text x="0" y="46" font-family="Georgia, 'Times New Roman', Times, serif" font-size="34" font-weight="700" fill="#0F172A">22%</text>
+    <text x="80" y="43" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#94A3B8">→</text>
+    <text x="114" y="46" font-family="Georgia, 'Times New Roman', Times, serif" font-size="34" font-weight="700" fill="#0F766E">41%</text>
+    <rect x="252" y="21" width="76" height="26" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+    <text x="290" y="38.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0F766E">+19 pp</text>
+
+    <text x="0" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#334155">SPL 19.05% → 32.60%  (+13.54 pp)</text>
+    <!-- Tufte thin progress track -->
+    <rect x="0" y="96" width="328" height="4.5" rx="2.25" fill="#F1F5F9"/>
+    <rect x="0" y="96" width="72" height="4.5" rx="2.25" fill="#CBD5E1"/>
+    <rect x="72" y="96" width="62" height="4.5" rx="0" fill="#0F766E"/>
+    <text x="0" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">DeepSeek-V4.1-Flash-1017  ·  OpenNav-100</text>
+  </g>
+
+  <!-- Column 2: High Reasoning (+2 rounds) -->
+  <g transform="translate(436, 38)">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.9" fill="#64748B">HIGH REASONING  ·  +2 ROUNDS</text>
+    <text x="0" y="46" font-family="Georgia, 'Times New Roman', Times, serif" font-size="34" font-weight="700" fill="#0F172A">35%</text>
+    <text x="80" y="43" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#94A3B8">→</text>
+    <text x="114" y="46" font-family="Georgia, 'Times New Roman', Times, serif" font-size="34" font-weight="700" fill="#1D4ED8">53%</text>
+    <rect x="252" y="21" width="76" height="26" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="290" y="38.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1D4ED8">+18 pp</text>
+
+    <text x="0" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#334155">SPL 30.05% → 41.46%  (Neon lineage: 46%)</text>
+    <rect x="0" y="96" width="328" height="4.5" rx="2.25" fill="#F1F5F9"/>
+    <rect x="0" y="96" width="115" height="4.5" rx="2.25" fill="#CBD5E1"/>
+    <rect x="115" y="96" width="59" height="4.5" rx="0" fill="#1D4ED8"/>
+    <text x="0" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">Astra lineage from H4  ·  Frozen navigator</text>
+  </g>
+
+  <!-- Column 3: Zero-Shot Cross-Model Transfer -->
+  <g transform="translate(836, 38)">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.9" fill="#64748B">CROSS-MODEL TRANSFER  ·  SAME H6-A</text>
+    <text x="0" y="46" font-family="Georgia, 'Times New Roman', Times, serif" font-size="34" font-weight="700" fill="#0F172A">84.0%</text>
+    <text x="108" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#64748B">SR</text>
+    <rect x="218" y="21" width="110" height="26" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+    <text x="273" y="38.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#B45309">73.33% SPL</text>
+
+    <text x="0" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#334155">98.8% stop-after-entry  ·  2.61 m NE</text>
+    <rect x="0" y="96" width="328" height="4.5" rx="2.25" fill="#F1F5F9"/>
+    <rect x="0" y="96" width="276" height="4.5" rx="2.25" fill="#0F172A"/>
+    <text x="0" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B">GPT-6.3 Astra High  ·  Zero harness edits</text>
+  </g>
+</svg>
