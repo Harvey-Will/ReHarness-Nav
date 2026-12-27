@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268" height="38" viewBox="0 0 268 38" role="img" aria-label="ReHarness-Bench Leaderboard">
+  <rect x="0.75" y="0.75" width="266.5" height="36.5" rx="7" fill="#FFFFFF" stroke="#B6C9D3" stroke-width="1.1"/>
+  <g transform="translate(15,10.5)" fill="none" stroke="#00796F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1.5" y="9.5" width="3.5" height="6" rx="0.6" fill="#00796F" fill-opacity="0.16"/>
+    <rect x="7" y="3" width="3.5" height="12.5" rx="0.6" fill="#00796F" fill-opacity="0.16"/>
+    <rect x="12.5" y="6.5" width="3.5" height="9" rx="0.6" fill="#00796F" fill-opacity="0.16"/>
+  </g>
+  <text x="40" y="23.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600" fill="#10263C">ReHarness-Bench Leaderboard</text>
+  <path d="M243 23.5 L250.5 16 M244.5 16 H250.5 V22" fill="none" stroke="#00796F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
