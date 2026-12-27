@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ReHarness-Nav — Recursive Self-Improvement for Embodied Navigation</title>
+<meta name="description" content="ReHarness-Nav revises the navigation harness from execution experience. With DeepSeek High on OpenNav-100, success rose from 35% to 53% while output tokens fell by 48.58% from H0 to H6-A.">
+<link rel="canonical" href="https://harvey-will.github.io/ReHarness-Nav/">
+<link rel="alternate" hreflang="en" href="https://harvey-will.github.io/ReHarness-Nav/">
+<link rel="alternate" hreflang="zh-Hans" href="https://harvey-will.github.io/ReHarness-Nav/zh/">
+<link rel="alternate" hreflang="x-default" href="https://harvey-will.github.io/ReHarness-Nav/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReHarness-Nav">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ReHarness-Nav — Recursive Self-Improvement for Embodied Navigation">
+<meta property="og:description" content="ReHarness-Nav revises the navigation harness from execution experience. With DeepSeek High on OpenNav-100, success rose from 35% to 53% while output tokens fell by 48.58% from H0 to H6-A.">
+<meta property="og:url" content="https://harvey-will.github.io/ReHarness-Nav/">
+<meta property="og:image" content="https://harvey-will.github.io/ReHarness-Nav/assets/study-en.png">
+<meta property="og:image:alt" content="Navigation success across six revisions and a change of navigator">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ReHarness-Nav — Recursive Self-Improvement for Embodied Navigation">
+<meta name="twitter:description" content="ReHarness-Nav revises the navigation harness from execution experience. With DeepSeek High on OpenNav-100, success rose from 35% to 53% while output tokens fell by 48.58% from H0 to H6-A.">
+<meta name="twitter:image" content="https://harvey-will.github.io/ReHarness-Nav/assets/study-en.png">
+<meta name="twitter:image:alt" content="Navigation success across six revisions and a change of navigator">
+<meta name="author" content="Harvy-Will">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/viewer.js"></script>
+</head>
+<body id="top" class="research">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="34" alt="">ReHarness-Nav</a>
+<div class="tabs"><a aria-current="page" href="index.html">RSI Research</a><a  href="leaderboard/index.html">ReHarness-Bench</a></div>
+<nav aria-label="Sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#cases">Cases</a><a href="#transfer">Transfer</a><a href="#release">Resources</a></nav>
+<a class="repo-link" href="https://github.com/Harvey-Will/ReHarness-Nav" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository (opens in a new tab)" title="GitHub repository (opens in a new tab)"><img src="assets/github.svg" width="20" height="20" alt=""><span>GitHub</span></a>
+<a class="language" href="zh/index.html" lang="zh-Hans"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>简体中文</a>
+</div></header>
+<main id="main">
+<section class="hero" id="overview" aria-labelledby="title">
+<div class="art start"></div><div class="art goal"></div>
+<div class="mast">
+<p class="focusline">Robotics<span>·</span>Embodied Navigation<span>·</span>RSI</p>
+<h1 id="title"><span>ReHarness<span class="accent">-Nav</span></span><span class="visually">: </span><span class="subtitle">Recursive Self-Improvement of Executable<br> Navigation Harnesses for Frozen VLMs</span></h1>
+<p class="author">Harvy-Will</p>
+<div class="links"><a class="btn dark" href="#paired">Key findings <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="btn" href="#figures"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 4-4 3 2 5-6 5 6"/></svg>Paper figures</a></div>
+</div>
+</section>
+<div class="wrap">
+<div class="intro"><p>In vision-and-language navigation, the model and its harness jointly shape perception, route decisions and motion. <span class="hname">ReHarness-Nav</span> uses execution traces to <strong>evolve the Agent Harness and Spatial Core together</strong> while keeping model weights frozen.</p></div>
+<section class="study" id="paired" aria-labelledby="mainresult">
+<div><div class="label"><span>01</span>Key finding · Embodied RSI</div>
+<h2 id="mainresult">Higher success with<br> fewer model requests</h2>
+<p>We used OpenNav-100, a 100-instruction subset of R2R-CE, for development. Model weights and per-task interaction limits stayed fixed. With reasoning off, four rounds of recursive self-improvement (RSI) raised DeepSeek’s success rate from <strong>22%</strong> with H0 to <strong>41%</strong> with H4.</p>
+<p>Enabling high reasoning at H4 left success at 41%. Two further revisions on the Astra branch brought DeepSeek to <strong>53%</strong> with H6-A. In the <a href="#transfer">transfer experiment</a>, GPT-6.3 Astra High completed 84 instructions with H6-A unchanged.</p>
+<a class="inline" href="#method">Architecture and evolution ↓</a></div>
+<figure class="plot" aria-label="Success rate by navigation configuration">
+<div class="plottop"><span>Success rate · OpenNav-100</span><span>100 instructions</span></div>
+<div class="axes">
+<span class="grid" style="bottom:0%"><small>0</small></span><span class="grid" style="bottom:20%"><small>20</small></span><span class="grid" style="bottom:40%"><small>40</small></span><span class="grid" style="bottom:60%"><small>60</small></span><span class="grid" style="bottom:80%"><small>80</small></span><span class="grid" style="bottom:100%"><small>100</small></span>
+<svg aria-hidden="true" class="curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+<defs><linearGradient id="sea"><stop stop-color="#008b78"/><stop offset="1" stop-color="#4864ea"/></linearGradient>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#409fbc" stop-opacity=".19"/><stop offset="1" stop-color="#40b6ab" stop-opacity=".02"/></linearGradient></defs>
+<path d="M6 78 18 71 30 69 42 63 54 59 66 59 78 54 90 47V100H6Z" fill="url(#wash)"/>
+<g fill="none" stroke-width="4"><path d="M6 78 18 71 30 69 42 63 54 59M66 59 78 54 90 47" stroke="url(#sea)"/><path d="M54 59H66" stroke="#52728e" stroke-dasharray="2 6"/><path d="M90 47V16" stroke="#d18a15" stroke-dasharray="9 5"/></g></svg>
+<span class="high-ref"><b>H0 High</b> 35%</span>
+<div class="pt p0" style="left:6%;bottom:22%"><i></i><b>22%</b></div><div class="tick" style="left:6%">H0</div><div class="pt p1" style="left:18%;bottom:29%"><i></i><b>29%</b></div><div class="tick" style="left:18%">H1</div><div class="pt p2" style="left:30%;bottom:31%"><i></i><b>31%</b></div><div class="tick" style="left:30%">H2</div><div class="pt p3" style="left:42%;bottom:37%"><i></i><b>37%</b></div><div class="tick" style="left:42%">H3</div><div class="pt p4" style="left:54%;bottom:41%"><i></i><b>41%</b></div><div class="tick" style="left:54%">H4</div><div class="pt p5" style="left:66%;bottom:41%"><i></i><b>41%</b></div><div class="tick" style="left:66%">H4</div><div class="pt p6" style="left:78%;bottom:46%"><i></i><b>46%</b></div><div class="tick" style="left:78%">H5-A</div><div class="pt p7" style="left:90%;bottom:53%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"/></svg></i><b>53%</b></div><div class="tick" style="left:90%">H6-A</div><div class="pt p8" style="left:90%;bottom:84%"><i><svg viewBox="-33 -33 66 66" aria-hidden="true"><defs><linearGradient id="sun" x2=".65" y2="1"><stop stop-color="#ffc558"/><stop offset=".44" stop-color="#e79a15"/><stop offset=".85" stop-color="#138a98"/></linearGradient></defs><path d="M0 -30 6 -13 22 -22 13 -6 30 0 13 6 22 22 6 13 0 30 -6 13 -22 22 -13 6 -30 0 -13 -6 -22 -22 -6 -13Z" fill="url(#sun)" stroke="#fff" stroke-width="2"/><path d="M0 -14 4 -4 14 0 4 4 0 14 -4 4 -14 0 -4 -4Z" fill="#fff"/></svg></i><b>84%</b></div><span class="astraTag">GPT-6.3 Astra · High</span>
+<div class="models"><span>DeepSeek · OFF</span><span>DeepSeek · High</span></div></div>
+<figcaption><span>Harness revision</span><span>Reasoning switch</span><span>Model switch</span></figcaption></figure>
+<figure class="gains">
+<figcaption>A Pareto improvement in navigation performance and interaction efficiency<span>DeepSeek V4.1 Flash 1017 · High | H0 → H6-A</span></figcaption>
+<p class="measure-note">Across 100 scored episodes, we count requests from the evaluation ledger, excluding errors and context compression. DSH output totals include reasoning and answer tokens.</p>
+<dl>
+<div><dt>Success rate</dt><dd>+18<small>pp</small></dd></div>
+<div><dt>Path-weighted success</dt><dd>+11.41<small>pp</small></dd></div>
+<div><dt>Mean primitive actions</dt><dd>−24.91<small>%</small></dd></div>
+<div><dt>Scored model requests</dt><dd>−29.18<small>%</small></dd></div>
+<div><dt>Output tokens incl. reasoning</dt><dd>−48.58<small>%</small></dd></div>
+</dl>
+</figure>
+</section>
+<section id="method" class="block">
+<div class="label"><span>02</span>Method</div>
+<h2>Recursive self-improvement of the navigation harness</h2>
+<p class="lead">The robot’s movements shape the spatial evidence available for subsequent decisions. During a turn, for example, the controller determines when the navigator can inspect a doorway on its side and reconsider the route.</p>
+<p class="lead explanation">ReHarness-Nav revises the shared program that organizes observations, selects waypoints, builds a local map and controls motion. Each round of online navigation provides execution traces for the next round of offline revision.</p>
+<figure><a class="plate" href="assets/architecture.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="assets/system.webp" width="1800" height="1296" loading="lazy" alt="The Agent Harness and Spatial Core connect a frozen model to the environment. The RSI Core revises their shared program across episodes."></a>
+<figcaption><strong>Figure 2. ReHarness-Nav</strong> · Online navigation and offline self-improvement　<a href="assets/architecture.png" aria-haspopup="dialog" target="_blank" rel="noopener">View figure</a></figcaption></figure>
+<div class="flow trio">
+<div><h3>Agent Harness</h3><p>The navigator reads the instruction, annotated views and feedback on its last move. The Agent Harness organizes that evidence so the model can choose the next waypoint.</p></div>
+<div><h3>Spatial Core</h3><p>The Spatial Core builds a local map from depth and pose, plans a path to the waypoint and controls the robot. It reports where the robot actually went.</p></div>
+<div><h3>RSI Core</h3><p>After each round, the RSI Core compares observations and decisions with actual motion. It diagnoses recurring problems, proposes code changes to either or both modules and checks their behavior.</p></div>
+</div>
+<div class="cycle"><div><h3>Harness selection and experience retention</h3>
+<p>In the first four rounds, Gemini 4 Neon revised the harness and DeepSeek navigated. H3 allowed the navigator to regain control mid-turn. H4 narrowed the conditions for that handoff.</p>
+<p>Candidates that pass behavioral checks undergo paired evaluation against the parent on complete tasks. The system applies automatic promotion rules, with human review and final approval. The next round inherits the selected harness, and the experience library retains counterexamples from rejected revisions.</p></div>
+<figure class="evidence selection"><a class="plate" href="assets/selection.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="assets/selection.png" alt="Analysis, proposal and review lead to paired evaluation. Selection updates the program, while the experience library records both outcomes." loading="lazy" width="1800" height="778"></a>
+<figcaption>Fig. 4 · Harness selection and experience　<a href="assets/selection.png" aria-haspopup="dialog" target="_blank" rel="noopener">View figure</a></figcaption></figure></div>
+</section>
+<section id="results" class="block">
+<div class="label"><span>03</span>Paired results</div>
+<h2>Task coverage and path efficiency</h2>
+<p class="lead">Pairing trajectories by instruction separates gains in task coverage from changes in path efficiency on tasks that both harnesses solve.</p>
+<div class="coverage">
+<div><div class="chapter">Task coverage · Reasoning off</div>
+<h3>A net gain of 19 tasks over four rounds</h3>
+<p>Compared with the initial harness H0, H4 solved <strong>27 previously missed tasks</strong> and lost 8 earlier successes. Fourteen tasks succeeded with both.</p></div>
+<figure class="paired-bars"><figcaption>Tasks completed out of 100 · DeepSeek OFF</figcaption>
+<div><b>H0</b><span><i>14</i><i>8</i></span><strong>22</strong></div>
+<div><b>H4</b><span><i>14</i><i>27</i></span><strong>41</strong></div>
+<div class="bar-key"><span>Both</span><span>H0 only</span><span>H4 only</span></div>
+</figure></div>
+<div class="route-split">
+<div><div class="chapter">Two branches · High reasoning</div>
+<h3>Two branches with the same navigator</h3>
+<p>Starting from H4, Neon and Astra independently proposed revisions while DeepSeek navigated at high reasoning effort.</p>
+<p class="neon"><strong>Gemini 4 Neon</strong> continued to revise both online modules. After four rounds of proposals, H8-N reached <b>46%</b> success.</p>
+<p class="astra"><strong>GPT-6.3 Astra</strong> kept the Spatial Core and revised observation cues and route prompts in the Agent Harness. In two rounds, success rose from <b>41% to 53%</b> with H6-A.</p></div>
+<figure class="evidence lineages"><a class="plate" href="assets/lineages.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="assets/lineages.png" alt="Success, path efficiency and route fidelity across rounds. With DeepSeek High navigating, H8-N and H6-A reached 46% and 53% success." loading="lazy" width="1600" height="1256"></a>
+<figcaption>Fig. 5 · Solid lines trace inherited revisions. Hollow markers show candidates that were not adopted.　<a href="assets/lineages.png" aria-haspopup="dialog" target="_blank" rel="noopener">View figure</a></figcaption></figure></div>
+<div class="finding efficiency"><div class="chapter">Path efficiency · Neon</div>
+<h3>Higher path efficiency at the same success rate</h3>
+<p>H7-N and H8-N each solved 46 tasks. On the 38 tasks both solved, mean success weighted by path length (SPL) rose from <strong>81.04% to 85.89%</strong>. Those more efficient routes accounted for nearly half of the 3.84 percentage points gained in overall SPL.</p></div>
+<details><summary>Success and path efficiency across generations</summary><div class="table-wrap"><table class="scores"><caption>R2R-CE · OpenNav-100<span>Table 2</span></caption>
+<thead><tr><th scope="col">Navigator</th><th scope="col">Harness</th><th scope="col">SR</th><th scope="col">SPL</th></tr></thead>
+<tbody><tr><th class="model" scope="rowgroup" rowspan="2">DeepSeek<small>Reasoning off</small></th><th scope="row">H0</th><td>22%</td><td>19.05%</td></tr><tr><th scope="row">H4</th><td>41%</td><td>32.60%</td></tr></tbody>
+<tbody><tr><th class="model" scope="rowgroup" rowspan="4">DeepSeek<small>High reasoning</small></th><th scope="row">H0</th><td>35%</td><td>30.05%</td></tr><tr><th scope="row">H4</th><td>41%</td><td>33.23%</td></tr><tr><th scope="row">H8-N</th><td>46%</td><td>38.69%</td></tr><tr><th scope="row">H6-A</th><td>53%</td><td>41.46%</td></tr></tbody>
+
+</table></div>
+<p class="note">DeepSeek denotes DeepSeek-V4.1-Flash-1017. SR measures task success. SPL weights success by path efficiency across all 100 instructions, with failures scored as zero.</p>
+</details>
+<details><summary>Four rounds with reasoning off · paired outcomes</summary>
+<div class="paired"><table><caption>Paired outcomes<span>DeepSeek · OFF</span></caption>
+<thead><tr><th scope="col">H0</th><th scope="col">H4 success</th><th scope="col">H4 failure</th><th scope="col">Total</th></tr></thead>
+<tbody><tr><th scope="row">Success</th><td>14 <small>retained</small></td><td class="lost">8 <small>lost</small></td><td>22</td></tr>
+<tr><th scope="row">Failure</th><td class="gained">27 <small>gained</small></td><td>51 <small>both failed</small></td><td>78</td></tr></tbody>
+<tfoot><tr><th scope="row">Total</th><td>41</td><td>59</td><td>100</td></tr></tfoot>
+</table>
+<p class="note">H4 solved 27 previously unsolved instructions and lost 8 previous successes.</p></div>
+<p class="note">Net gain of 19 percentage points. The paired bootstrap 95% interval is +8 to +30 points.</p></details>
+<details><summary>Interaction budget and route quality</summary>
+<p>Each episode allows up to 500 primitive actions and 100 budgeted tool calls. From H0 to H4 with reasoning off, mean scored requests per episode fell from 62.32 to 51.15 and actions from 187.58 to 141.90. Mean final error rose from 6.71 to 6.90 m and nDTW slipped from 0.4484 to 0.4435.</p></details>
+<details id="setup"><summary>Tasks and simulation environment</summary><p>We used the same 100 instructions from R2R-CE val-unseen for development and evaluation across rounds. The study covers ten Matterport3D scenes in Habitat, using single-view RGB-D and pose. Rendering and model inference environments varied across some stages.</p></details>
+
+</section>
+<section id="cases" class="block">
+<div class="label"><span>04</span>Case studies</div>
+<h2>Local execution and task completion: two trajectory cases</h2>
+<p class="lead">The navigator chooses intermediate waypoints, while the instruction specifies the destination. Two single-episode trajectories—drawn from a rejected candidate (H5 OFF) and an adopted revision (H6-A)—illustrate two recurring patterns: local waypoint arrivals diverging from the goal route, and execution feedback re-entering route decisions.</p>
+<article class="case-study" aria-labelledby="case-landmarks">
+<div class="case-text">
+<div class="case-head"><div class="chapter">Fig. 12 · Instruction 88</div><span class="case-tag rejected">Rejected · H5 OFF</span></div>
+<h3 id="case-landmarks">Waypoint arrivals along the wrong route</h3>
+<p class="case-edit"><strong>Context (H4 → H5 OFF):</strong> H5 OFF revised depth interpretation and recovery and widened the oscillation turn-history window. Across all 100 tasks, success fell from 41% to 38%, so it was not adopted. Instruction 88 illustrates this divergence.</p>
+<ul class="case-diff" aria-label="Trajectory comparison on Instruction 88">
+<li><i class="swatch dash-blue" aria-hidden="true"></i><div><strong>H4 OFF</strong><span class="role">Retained parent</span></div><span><b>0.39 m · Success</b><small>5.25 m traveled · entered target</small></span></li>
+<li class="is-bad"><i class="swatch solid-rust" aria-hidden="true"></i><div><strong>H5 OFF</strong><span class="role">Rejected candidate</span></div><span><b>3.16 m · Miss</b><small>13.50 m traveled · stopped outside</small></span></li>
+</ul>
+<p>The instruction asks the robot to leave one bathroom and wait near the sink in another. H4 OFF entered the target bathroom directly and stopped 0.39 m from the goal.</p>
+<p>H5 OFF took the wrong branch into the kitchen corridor and completed multiple A* waypoint arrivals along the detour. After backtracking, it briefly entered the 3 m region at step 70, exited, and stopped 3.16 m from the goal.</p>
+<p class="inference"><strong>Both final views show a sink.</strong> This trajectory separates local waypoint arrival, global route choice, and valid stopping—disambiguating similar landmarks requires connecting the current view to the doors and rooms already traversed.</p>
+<div class="details-zoom"><a href="assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener" data-region="487 1070 391 318,968 1070 391 318" data-note="Frame 5 · Rejected candidate H5 OFF stopped 3.16 m from the goal (miss). Frame 6 · Retained parent H4 OFF stopped 0.39 m away (success)."><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Compare frames 5 and 6</a><a href="assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener" data-region="1160 222 255 201" data-note="Rejected candidate H5 OFF entered the 3 m goal region at step 70, exited at step 73, and stopped outside the goal region at step 75, 3.16 m from the goal."><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Inspect steps 70–75</a></div>
+</div>
+<figure><a class="plate" href="assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="assets/landmarks.png" width="1440" height="1396" alt="Figure 12. A shows the direct route of retained parent H4 OFF and the detour of rejected candidate H5 OFF. B aligns goal distance with six camera views. Only H4 OFF stopped inside the 3 m goal region." loading="lazy" decoding="async"></a>
+<figcaption><strong>Figure 12.</strong> A compares overhead routes (dashed blue H4 OFF vs. solid rust H5 OFF), B plots geodesic distance to the goal, and frames 1–6 show the corresponding camera views.　<a href="assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener">View figure</a></figcaption></figure>
+</article>
+<article class="case-study" aria-labelledby="case-doorway">
+<div class="case-text">
+<div class="case-head"><div class="chapter">Fig. 13 · Instruction 39</div><span class="case-tag adopted">Adopted · H6-A</span></div>
+<h3 id="case-doorway">Re-observing after a motion interruption</h3>
+<p class="case-edit"><strong>Context (H5-A → H6-A):</strong> H6-A added an opening-turn summary and an interrupted-move clause check cue to the Agent Harness. Across all 100 tasks, success rose from 46% to 53%, and H6-A was adopted. Instruction 39 illustrates how this feedback enters decision-making.</p>
+<ul class="case-diff" aria-label="Trajectory comparison on Instruction 39">
+<li><i class="swatch dash-grey" aria-hidden="true"></i><div><strong>H4 High</strong><span class="role">Earlier parent</span></div><span><b>4.04 m · Miss</b><small>85 steps · stalled at hallway wall</small></span></li>
+<li><i class="swatch box-rust" aria-hidden="true"></i><div><strong>H5-A</strong><span class="role">Direct parent</span></div><span><b>4.01 m · Miss</b><small>30 steps · stopped before 2nd door</small></span></li>
+<li class="is-good"><i class="swatch solid-blue" aria-hidden="true"></i><div><strong>H6-A</strong><span class="role">Adopted revision</span></div><span><b>2.48 m · Success</b><small>38 steps · SPL 1.00 · cleared door</small></span></li>
+</ul>
+<p>The robot had to pass through two doorways and stop at the dining room entrance. After the first doorway, H4 High stalled facing the wall, while parent H5-A stopped early before the second doorway.</p>
+<p>Under H6-A, an interrupted forward move at step 25 triggered the new Agent Harness cue. The robot turned in place and re-observed during steps 25–28 (yellow band), then crossed the second doorway and stopped 2.48 m from the goal at step 38.</p>
+<p class="inference"><strong>Distance to the goal stayed constant during the turn.</strong> This example shows how physical execution feedback can re-enter a frozen model’s decision process through the Agent Harness to reassess the route against actual motion.</p>
+<div class="details-zoom"><a href="assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener" data-region="720 129 716 582" data-note="Yellow band (steps 25–28): adopted H6-A re-oriented and observed again after an interrupted move, then crossed the second doorway and stopped at step 38 (SPL 1.00)."><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Inspect steps 25–28</a><a href="assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener" data-region="34 130 642 521" data-note="Three generations compared: H4 High stalled (dashed grey), parent H5-A stopped early (square), and adopted H6-A passed through the second doorway (solid blue)."><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Compare the three routes</a></div>
+</div>
+<figure><a class="plate" href="assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="assets/doorway.png" width="1440" height="1415" alt="Figure 13. The route and distance curves show earlier parent H4 High stalling, direct parent H5-A stopping early, and adopted H6-A reaching the dining room entrance. Frame 3 shows the interrupted move and frame 4 the successful stop." loading="lazy" decoding="async"></a>
+<figcaption><strong>Figure 13.</strong> A compares three generations’ overhead routes, B plots geodesic goal distance (yellow band: H6-A re-observation; square: H5-A early stop), and frames 1–6 show the corresponding views.　<a href="assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener">View figure</a></figcaption></figure>
+</article>
+<p class="note case-source">The numbered views correspond to points along the routes. Success requires an explicit stop less than 3 m from the goal by geodesic distance.
+Scenes · <a href="https://niessner.github.io/Matterport/">Matterport3D</a> · <a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">Academic use agreement</a></p>
+<div class="finding"><h3>Why full-set selection relies on complete task outcomes</h3>
+<p>Across all 100 tasks, waypoint arrival rose from 83.4% with H4 OFF to 88.3% with H5 OFF while completed tasks fell from 41 to 38, so H4 OFF was retained. From H5-A to H6-A, waypoint arrival barely moved (87.6% to 88.5%) while completed tasks rose from 46 to 53, with 14 of the 17 newly solved tasks never having entered the goal region under H5-A.</p>
+<p><strong>Full-set metrics show that local waypoint arrival cannot stand in for full-episode evaluation.</strong> ReHarness-Nav selects inheritable harnesses on paired complete-task outcomes—carrying adopted edits forward while retaining rejected revisions in the experience library as counterexamples.</p></div>
+</section>
+<section id="transfer" class="block">
+<div class="label"><span>05</span>Model transfer</div>
+<h2>Harness evolution and cross-model transfer</h2>
+<p class="lead">We used high reasoning effort on the same 100 tasks throughout these comparisons. First we compared H0 and H6-A with DeepSeek navigating. We then held H6-A fixed and switched the navigator to GPT-6.3 Astra.</p>
+<table class="outcomes">
+<caption>OpenNav-100 · 100 tasks<span>Reasoning · High</span></caption>
+<thead><tr><th scope="col">Navigator and harness</th><th aria-hidden="true"></th><th scope="col">Success</th><th scope="col">Entry only</th><th scope="col">No entry</th></tr></thead>
+<tbody>
+<tr><th scope="row">DeepSeek <span>H0</span></th><td aria-hidden="true"><i style="--win:35%;--entry:47%"></i></td><td>35</td><td>12</td><td>53</td></tr>
+<tr><th scope="row">DeepSeek <span>H6-A</span></th><td aria-hidden="true"><i style="--win:53%;--entry:56%"></i></td><td>53</td><td>3</td><td>44</td></tr>
+<tr><th scope="row">GPT-6.3 Astra <span>H6-A</span></th><td aria-hidden="true"><i style="--win:84%;--entry:85%"></i></td><td>84</td><td>1</td><td>15</td></tr>
+</tbody>
+</table>
+<div class="contrasts">
+<div><div class="chapter">DeepSeek High · H0 → H6-A</div>
+<h3>Success rose from 35% to 53%</h3>
+<p>Goal entries increased from 47 to 56, while entries without a successful stop fell from 12 to 3. <strong>H6-A reached the goal region more often and stopped successfully on a larger share of those tasks.</strong></p></div>
+<div><div class="chapter">H6-A · DeepSeek → Astra</div>
+<h3>Success rose from 53% to 84%</h3>
+<p>With the same harness, GPT-6.3 Astra High completed 84 instructions. Of the 36 tasks only Astra solved, DeepSeek never entered the goal region on 33. <strong>The largest difference between navigators emerged before goal entry.</strong></p></div>
+</div>
+<details class="transfer-source"><summary>Figure 15 · Model transfer and reasoning effort</summary>
+<p>Panel A pairs outcomes for the two navigators on H6-A. Panel B examines a separate comparison. With DeepSeek reasoning off, H4 and H6-A achieved 41% and 30% success, respectively. At high reasoning effort, they achieved 41% and 53%. The ordering depends on reasoning effort.</p>
+<figure class="evidence"><a class="plate" href="assets/transfer.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="assets/transfer.png" width="1600" height="778" loading="lazy" alt="Paired outcomes on the same 100 tasks. Panel A compares DeepSeek and Astra at high reasoning with H6-A. Panel B compares H4 and H6-A with DeepSeek reasoning off."></a>
+<figcaption>Fig. 15 · A compares navigators on H6-A. B compares H4 and H6-A with DeepSeek reasoning off.　<a href="assets/transfer.png" aria-haspopup="dialog" target="_blank" rel="noopener">View figure</a></figcaption></figure>
+</details>
+</section>
+<section id="release" class="block">
+<div class="label"><span>06</span>Resources</div>
+<h2>Start from <span class="hzero">H0</span></h2>
+<p class="lead">We plan to release the ReHarness-Nav framework with the original H0 harness, example configurations and tools for evaluation, replay and analysis. Researchers can start independent experiments with H0 and an empty experience library.</p>
+<a class="inline" href="https://github.com/Harvey-Will/ReHarness-Nav">Project repository<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<p class="note">The first framework release will include H0 only. Bring your own simulator and licensed data. The H6-A benchmark harness is planned as a separate release.</p>
+<a class="boardlink" href="leaderboard/index.html">Compare navigators on ReHarness-Bench →</a>
+<section class="block" id="figures">
+<h3>Figures from the paper</h3>
+<figure><a class="plate" href="assets/overview.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="assets/overview.png" width="1800" height="657" loading="lazy" alt="Three configurations, DeepSeek harness revisions and a comparison with other navigation methods on OpenNav-100."></a>
+<figcaption><strong>Figure 1.</strong> H6 denotes H6-A. The center panel switches to high reasoning after H4. External baselines in the right panel come from <a href="https://arxiv.org/html/2611.39306v1#S4.T2">RecurNav, Table 2</a>. The label (r) marks their reproductions. Models, views and action limits differ. NE uses a reversed scale.</figcaption></figure>
+<div class="gallery"><a class="figlink" href="assets/architecture.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>Fig. 2</span><strong>System architecture</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="assets/selection.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>Fig. 4</span><strong>Selection and inheritance</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="assets/lineages.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>Fig. 5</span><strong>Evolution across rounds</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>Fig. 12</span><strong>Route choice and stopping</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>Fig. 13</span><strong>Recovery at a doorway</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="assets/transfer.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>Fig. 15</span><strong>Paired deployment outcomes</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a></div>
+</section>
+<div id="cite"><h3>Paper</h3><cite>ReHarness-Nav: Recursive Self-Improvement of Executable Navigation Harnesses for Frozen VLMs</cite><p class="note" lang="en">Coming Soon</p></div>
+<h3>Data and attribution</h3><p class="note">The study uses <a href="https://github.com/jacobkrantz/VLN-CE">R2R-CE</a> · <a href="https://github.com/YanyuanQiao/Open-Nav">Open-Nav</a> · <a href="https://aihabitat.org/">Habitat</a> · <a href="https://niessner.github.io/Matterport/">Matterport3D</a>. Scene data and derived information are subject to the <a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">Matterport Academic Use License</a>. No dataset or scene files are distributed here.</p>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>ReHarness-Nav &nbsp; · &nbsp; Harvy-Will</span><a href="#top">Back to top<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></footer>
+<dialog id="viewer" aria-labelledby="figtitle">
+<div class="toolbar"><strong id="figtitle"></strong><span id="counter"></span><div>
+<button id="previous" aria-label="Previous figure">←</button><button id="next" aria-label="Next figure">→</button><button id="zoom" aria-pressed="false">Zoom in</button><button id="close" autofocus aria-label="Close">×</button></div></div>
+<div class="canvas" tabindex="0"><img alt="" draggable="false"></div><p id="legend" aria-live="polite"></p></dialog>
+</body></html>

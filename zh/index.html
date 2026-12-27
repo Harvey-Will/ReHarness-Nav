@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ReHarness-Nav — 具身导航的递归自我改进</title>
+<meta name="description" content="ReHarness-Nav 依据导航经验递归改进可执行导航架构。固定 DeepSeek High，在 OpenNav-100 上从 H0 到 H6-A，成功率从 35% 提升至 53%，输出 Token 减少 48.58%。">
+<link rel="canonical" href="https://harvey-will.github.io/ReHarness-Nav/zh/">
+<link rel="alternate" hreflang="en" href="https://harvey-will.github.io/ReHarness-Nav/">
+<link rel="alternate" hreflang="zh-Hans" href="https://harvey-will.github.io/ReHarness-Nav/zh/">
+<link rel="alternate" hreflang="x-default" href="https://harvey-will.github.io/ReHarness-Nav/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReHarness-Nav">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="ReHarness-Nav — 具身导航的递归自我改进">
+<meta property="og:description" content="ReHarness-Nav 依据导航经验递归改进可执行导航架构。固定 DeepSeek High，在 OpenNav-100 上从 H0 到 H6-A，成功率从 35% 提升至 53%，输出 Token 减少 48.58%。">
+<meta property="og:url" content="https://harvey-will.github.io/ReHarness-Nav/zh/">
+<meta property="og:image" content="https://harvey-will.github.io/ReHarness-Nav/assets/study-zh.png">
+<meta property="og:image:alt" content="六轮架构演化及更换导航模型后的成功率变化">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ReHarness-Nav — 具身导航的递归自我改进">
+<meta name="twitter:description" content="ReHarness-Nav 依据导航经验递归改进可执行导航架构。固定 DeepSeek High，在 OpenNav-100 上从 H0 到 H6-A，成功率从 35% 提升至 53%，输出 Token 减少 48.58%。">
+<meta name="twitter:image" content="https://harvey-will.github.io/ReHarness-Nav/assets/study-zh.png">
+<meta name="twitter:image:alt" content="六轮架构演化及更换导航模型后的成功率变化">
+<meta name="author" content="Harvy-Will">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/viewer.js"></script>
+</head>
+<body id="top" class="research">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav"><a class="brand" href="#top"><img src="../assets/mark.svg" width="34" height="34" alt="">ReHarness-Nav</a>
+<div class="tabs"><a aria-current="page" href="index.html">RSI 研究</a><a  href="leaderboard/index.html">ReHarness-Bench 榜单</a></div>
+<nav aria-label="章节导航"><a href="#method">方法</a><a href="#results">结果</a><a href="#cases">案例</a><a href="#transfer">迁移</a><a href="#release">资源</a></nav>
+<a class="repo-link" href="https://github.com/Harvey-Will/ReHarness-Nav" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 GitHub 仓库" title="在新标签页打开 GitHub 仓库"><img src="../assets/github.svg" width="20" height="20" alt=""><span>GitHub</span></a>
+<a class="language" href="../index.html" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+</div></header>
+<main id="main">
+<section class="hero" id="overview" aria-labelledby="title">
+<div class="art start"></div><div class="art goal"></div>
+<div class="mast">
+<p class="focusline">机器人<span>·</span>具身导航<span>·</span>RSI</p>
+<h1 id="title"><span>ReHarness<span class="accent">-Nav</span></span><span class="visually">：</span><span class="subtitle">面向冻结视觉语言模型的<br>可执行导航架构的递归自我改进</span></h1>
+<p class="author">Harvy-Will</p>
+<div class="links"><a class="btn dark" href="#paired">核心发现 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="btn" href="#figures"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 4-4 3 2 5-6 5 6"/></svg>论文图件</a></div>
+</div>
+</section>
+<div class="wrap">
+<div class="intro"><p>在视觉语言导航中，机器人如何理解空间、选择路线和执行运动，取决于模型与导航架构的协作。<br><span class="hname">ReHarness-Nav</span> 冻结模型权重，利用执行轨迹<strong>协同演化智能体交互层与空间执行核</strong>。</p></div>
+<section class="study" id="paired" aria-labelledby="mainresult">
+<div><div class="label"><span>01</span>核心发现 · 具身 RSI</div>
+<h2 id="mainresult">更高的成功率，<br>更少的模型请求</h2>
+<p>我们将 R2R-CE 的百题子集 OpenNav-100 用作开发集，固定模型权重与单题交互上限。经过四轮递归自我改进（RSI），DeepSeek 在关闭思考时的成功率从 H0 的 <strong>22%</strong> 提高到 H4 的 <strong>41%</strong>。</p>
+<p>H4 开启高思考后仍为 41%。沿 Astra 分支再演化两轮，DeepSeek 在 H6-A 上达到 <strong>53%</strong>。在<a href="#transfer">跨模型迁移实验</a>中，GPT-6.3 Astra High 沿用 H6-A，完成了 84 道任务。</p>
+<a class="inline" href="#method">架构与演化机制 ↓</a></div>
+<figure class="plot" aria-label="各导航配置的任务成功率">
+<div class="plottop"><span>任务成功率 · OpenNav-100</span><span>100 条指令</span></div>
+<div class="axes">
+<span class="grid" style="bottom:0%"><small>0</small></span><span class="grid" style="bottom:20%"><small>20</small></span><span class="grid" style="bottom:40%"><small>40</small></span><span class="grid" style="bottom:60%"><small>60</small></span><span class="grid" style="bottom:80%"><small>80</small></span><span class="grid" style="bottom:100%"><small>100</small></span>
+<svg aria-hidden="true" class="curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+<defs><linearGradient id="sea"><stop stop-color="#008b78"/><stop offset="1" stop-color="#4864ea"/></linearGradient>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#409fbc" stop-opacity=".19"/><stop offset="1" stop-color="#40b6ab" stop-opacity=".02"/></linearGradient></defs>
+<path d="M6 78 18 71 30 69 42 63 54 59 66 59 78 54 90 47V100H6Z" fill="url(#wash)"/>
+<g fill="none" stroke-width="4"><path d="M6 78 18 71 30 69 42 63 54 59M66 59 78 54 90 47" stroke="url(#sea)"/><path d="M54 59H66" stroke="#52728e" stroke-dasharray="2 6"/><path d="M90 47V16" stroke="#d18a15" stroke-dasharray="9 5"/></g></svg>
+<span class="high-ref"><b>H0 High</b> 35%</span>
+<div class="pt p0" style="left:6%;bottom:22%"><i></i><b>22%</b></div><div class="tick" style="left:6%">H0</div><div class="pt p1" style="left:18%;bottom:29%"><i></i><b>29%</b></div><div class="tick" style="left:18%">H1</div><div class="pt p2" style="left:30%;bottom:31%"><i></i><b>31%</b></div><div class="tick" style="left:30%">H2</div><div class="pt p3" style="left:42%;bottom:37%"><i></i><b>37%</b></div><div class="tick" style="left:42%">H3</div><div class="pt p4" style="left:54%;bottom:41%"><i></i><b>41%</b></div><div class="tick" style="left:54%">H4</div><div class="pt p5" style="left:66%;bottom:41%"><i></i><b>41%</b></div><div class="tick" style="left:66%">H4</div><div class="pt p6" style="left:78%;bottom:46%"><i></i><b>46%</b></div><div class="tick" style="left:78%">H5-A</div><div class="pt p7" style="left:90%;bottom:53%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"/></svg></i><b>53%</b></div><div class="tick" style="left:90%">H6-A</div><div class="pt p8" style="left:90%;bottom:84%"><i><svg viewBox="-33 -33 66 66" aria-hidden="true"><defs><linearGradient id="sun" x2=".65" y2="1"><stop stop-color="#ffc558"/><stop offset=".44" stop-color="#e79a15"/><stop offset=".85" stop-color="#138a98"/></linearGradient></defs><path d="M0 -30 6 -13 22 -22 13 -6 30 0 13 6 22 22 6 13 0 30 -6 13 -22 22 -13 6 -30 0 -13 -6 -22 -22 -6 -13Z" fill="url(#sun)" stroke="#fff" stroke-width="2"/><path d="M0 -14 4 -4 14 0 4 4 0 14 -4 4 -14 0 -4 -4Z" fill="#fff"/></svg></i><b>84%</b></div><span class="astraTag">GPT-6.3 Astra · High</span>
+<div class="models"><span>DeepSeek · OFF</span><span>DeepSeek · High</span></div></div>
+<figcaption><span>架构演化</span><span>切换思考深度</span><span>更换导航器</span></figcaption></figure>
+<figure class="gains">
+<figcaption>导航性能与交互效率的帕累托改进<span>DeepSeek V4.1 Flash 1017 · High | H0 → H6-A</span></figcaption>
+<p class="measure-note">按 100 条计分轨迹汇总。模型请求数取自评测账本，剔除报错和上下文压缩请求。DSH 会话的输出 Token 包含思考与回答。</p>
+<dl>
+<div><dt>任务成功率</dt><dd>+18<small>个百分点</small></dd></div>
+<div><dt>路径加权成功率</dt><dd>+11.41<small>个百分点</small></dd></div>
+<div><dt>平均原语动作数</dt><dd>−24.91<small>%</small></dd></div>
+<div><dt>计分模型请求数</dt><dd>−29.18<small>%</small></dd></div>
+<div><dt>输出 Token（含思考）</dt><dd>−48.58<small>%</small></dd></div>
+</dl>
+</figure>
+</section>
+<section id="method" class="block">
+<div class="label"><span>02</span>方法</div>
+<h2>导航架构的递归自我改进</h2>
+<p class="lead">机器人的运动塑造了后续决策可用的空间证据。以连续转向为例，控制器何时交还控制权，决定了导航模型能否在转向途中观察侧面的门口并修正路线。</p>
+<p class="lead explanation">ReHarness-Nav 将组织观测、选择路点、构建局部地图和执行运动的共享程序作为改进对象。在线导航产生执行轨迹，离线修订据此改进下一轮的感知、决策与控制。</p>
+<figure><a class="plate" href="../assets/architecture.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="../assets/system.webp" width="1800" height="1296" loading="lazy" alt="智能体交互层与空间执行核将冻结模型接入环境。递归改进核依据跨任务经验修订这套共享程序。"></a>
+<figcaption><strong>图 2. ReHarness-Nav</strong> · 在线导航与离线递归自我改进　<a href="../assets/architecture.png" aria-haspopup="dialog" target="_blank" rel="noopener">放大查看</a></figcaption></figure>
+<div class="flow trio">
+<div><h3>Agent Harness</h3><p>智能体交互层把指令、带标注的视图和上一次运动的反馈放在一起，供模型判断路线、选择下一个路点。</p></div>
+<div><h3>Spatial Core</h3><p>空间执行核根据深度和位姿建立局部地图，规划通往路点的路径，控制机器人转向与前进，再反馈实际走到了哪里。</p></div>
+<div><h3>RSI Core</h3><p>每轮结束后，递归改进核对照观测、决策与实际轨迹，找出反复出现的问题，提出代码修订并检查行为变化。两个在线模块及其协作方式都可以改。</p></div>
+</div>
+<div class="cycle"><div><h3>架构选择与经验继承</h3>
+<p>前四轮由 Gemini 4 Neon 修订架构，DeepSeek 负责导航。H3 允许在连续转向中途交还控制权，H4 进一步收窄触发条件。</p>
+<p>通过行为检查后，候选架构与父代接受完整任务的配对评测。系统据此自动判定架构是否晋升，人工负责复核与终审。下一轮继承选定的架构，经验库同时保留未采纳修订所揭示的反例。</p></div>
+<figure class="evidence selection"><a class="plate" href="../assets/selection.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="../assets/selection.png" alt="分析、提案和审查之后，系统配对评测架构，并将采纳与未采纳的经验传给下一轮。" loading="lazy" width="1800" height="778"></a>
+<figcaption>图 4 · 架构选择与经验继承　<a href="../assets/selection.png" aria-haspopup="dialog" target="_blank" rel="noopener">放大查看</a></figcaption></figure></div>
+</section>
+<section id="results" class="block">
+<div class="label"><span>03</span>实验结果</div>
+<h2>任务覆盖与路径效率</h2>
+<p class="lead">逐题配对可以区分两类收益。新增成功反映任务覆盖的扩展，共同成功任务的路径长度变化则反映执行效率的变化。</p>
+<div class="coverage">
+<div><div class="chapter">任务覆盖 · 关闭思考</div>
+<h3>四轮修订净增 19 道成功任务</h3>
+<p>H4 完成了 <strong>27 道 H0 未能完成的任务</strong>。另有 8 道仅 H0 完成，14 道两版均完成。</p></div>
+<figure class="paired-bars"><figcaption>完成任务数 · 共 100 道 · DeepSeek OFF</figcaption>
+<div><b>H0</b><span><i>14</i><i>8</i></span><strong>22</strong></div>
+<div><b>H4</b><span><i>14</i><i>27</i></span><strong>41</strong></div>
+<div class="bar-key"><span>两版都完成</span><span>仅 H0 完成</span><span>仅 H4 完成</span></div>
+</figure></div>
+<div class="route-split">
+<div><div class="chapter">两条分支 · 高思考</div>
+<h3>固定导航模型，比较两条演化分支</h3>
+<p>以 H4 为共同起点，固定 DeepSeek High 执行导航，分别由 Neon 和 Astra 提出后续修订。</p>
+<p class="neon"><strong>Gemini 4 Neon</strong> 继续协同调整空间感知、路线决策和运动控制。经过四轮修订与评测，H8-N 的成功率达到 <b>46%</b>。</p>
+<p class="astra"><strong>GPT-6.3 Astra</strong> 保留空间执行核，集中修订交互层的观测提示和路线指引。两轮后得到 H6-A，成功率从 <b>41% 升至 53%</b>。</p></div>
+<figure class="evidence lineages"><a class="plate" href="../assets/lineages.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="../assets/lineages.png" alt="各轮成功率、路径效率与路线贴合度。由 DeepSeek High 导航时，H8-N 和 H6-A 的成功率分别为 46% 和 53%。" loading="lazy" width="1600" height="1256"></a>
+<figcaption>图 5 · 实线连接继承的架构，空心标记表示未获采纳的候选。　<a href="../assets/lineages.png" aria-haspopup="dialog" target="_blank" rel="noopener">放大查看</a></figcaption></figure></div>
+<div class="finding efficiency"><div class="chapter">路径效率 · Neon 分支</div>
+<h3>成功率持平，路径效率提升</h3>
+<p>H7-N 和 H8-N 都完成了 46 道任务。在两版共同完成的 38 道任务上，平均路径加权成功率（SPL）从 <strong>81.04% 提高到 85.89%</strong>。全部 100 道任务的 SPL 提升了 3.84 个百分点，其中近一半来自这些路线上的效率改善。</p></div>
+<details><summary>各代架构的成功率与路径效率</summary><div class="table-wrap"><table class="scores"><caption>R2R-CE · OpenNav-100<span>表 2</span></caption>
+<thead><tr><th scope="col">导航器</th><th scope="col">架构</th><th scope="col">SR</th><th scope="col">SPL</th></tr></thead>
+<tbody><tr><th class="model" scope="rowgroup" rowspan="2">DeepSeek<small>关闭思考</small></th><th scope="row">H0</th><td>22%</td><td>19.05%</td></tr><tr><th scope="row">H4</th><td>41%</td><td>32.60%</td></tr></tbody>
+<tbody><tr><th class="model" scope="rowgroup" rowspan="4">DeepSeek<small>高思考</small></th><th scope="row">H0</th><td>35%</td><td>30.05%</td></tr><tr><th scope="row">H4</th><td>41%</td><td>33.23%</td></tr><tr><th scope="row">H8-N</th><td>46%</td><td>38.69%</td></tr><tr><th scope="row">H6-A</th><td>53%</td><td>41.46%</td></tr></tbody>
+
+</table></div>
+<p class="note">DeepSeek 指 DeepSeek-V4.1-Flash-1017。SR 为任务成功率。SPL 按路径效率加权，对全部 100 条指令取均值，失败计零。</p>
+</details>
+<details><summary>关闭思考的四轮演化 · 配对结果</summary>
+<div class="paired"><table><caption>逐题配对结果<span>DeepSeek · OFF</span></caption>
+<thead><tr><th scope="col">H0</th><th scope="col">H4 成功</th><th scope="col">H4 失败</th><th scope="col">合计</th></tr></thead>
+<tbody><tr><th scope="row">成功</th><td>14 <small>保留</small></td><td class="lost">8 <small>丢失</small></td><td>22</td></tr>
+<tr><th scope="row">失败</th><td class="gained">27 <small>新增</small></td><td>51 <small>均失败</small></td><td>78</td></tr></tbody>
+<tfoot><tr><th scope="row">合计</th><td>41</td><td>59</td><td>100</td></tr></tfoot>
+</table>
+<p class="note">H4 新完成了 27 条指令，同时丢失了 8 条此前的成功。</p></div>
+<p class="note">成功率净增 19 个百分点，配对自助法 95% 区间为 +8 至 +30 个百分点。</p></details>
+<details><summary>交互预算与路线质量</summary>
+<p>每条指令最多执行 500 个原语动作和 100 次计入预算的工具调用。关闭思考时，从 H0 到 H4，每题平均计分模型请求数从 62.32 降至 51.15，原语动作从 187.58 降至 141.90。平均终点误差从 6.71 m 增至 6.90 m，nDTW 从 0.4484 略降至 0.4435。</p></details>
+<details id="setup"><summary>任务与仿真环境</summary><p>OpenNav-100 取自 R2R-CE 的 val-unseen。各轮开发与评测反复使用同一组 100 条指令，覆盖 Habitat 中的 10 个 Matterport3D 场景，采用单视角 RGB-D 与位姿。部分阶段的渲染与模型推理环境有所调整。</p></details>
+
+</section>
+<section id="cases" class="block">
+<div class="label"><span>04</span>案例分析</div>
+<h2>局部执行与任务完成：两条轨迹案例</h2>
+<p class="lead">路点由导航模型沿途选定，任务终点由指令指定。以下两条轨迹分别取自一次未获采纳的候选迭代（H5 OFF）与一次获采纳的晋升迭代（H6-A），用于具象展示两类典型行为：局部路点到达与全局路线脱节，以及执行反馈重新进入决策过程。</p>
+<article class="case-study" aria-labelledby="case-landmarks">
+<div class="case-text">
+<div class="case-head"><div class="chapter">图 12 · 第 88 条指令</div><span class="case-tag rejected">反例 · 未采纳 H5 OFF</span></div>
+<h3 id="case-landmarks">沿错路连续到达路点</h3>
+<p class="case-edit"><strong>修订背景（H4 → H5 OFF）：</strong>H5 OFF 修改深度判读与恢复策略，并放宽转向振荡检测窗口；在 100 题配对评测中，全集成功率从 41% 降至 38%，未获采纳。以下以第 88 条指令为例展示此类脱节。</p>
+<ul class="case-diff" aria-label="图 12 第 88 条指令轨迹对照">
+<li><i class="swatch dash-blue" aria-hidden="true"></i><div><strong>H4 OFF</strong><span class="role">保留父代</span></div><span><b>0.39 m · 成功</b><small>行进 5.25 m · 直接进入目标浴室</small></span></li>
+<li class="is-bad"><i class="swatch solid-rust" aria-hidden="true"></i><div><strong>H5 OFF</strong><span class="role">未采纳候选</span></div><span><b>3.16 m · 失败</b><small>行进 13.50 m · 绕路后停在区外</small></span></li>
+</ul>
+<p>指令要求离开一间浴室，进入另一间浴室并停在洗手池旁。H4 OFF 直接进入目标浴室，在距目标 0.39 m 处停止。</p>
+<p>H5 OFF 在岔路口误入厨房走廊，沿错路连续完成多次 A* 路点到达；折返后虽在第 70 步短暂进入 3 m 目标区，随后离开，最终停在目标区外，距目标 3.16 m。</p>
+<p class="inference"><strong>两次停止时画面里都有洗手池。</strong>这条轨迹把局部路点到达、全局路线选择与最终有效停止三层分开——辨认相似地标需要结合沿途经过的门与房间，而非仅看局部到达。</p>
+<div class="details-zoom"><a href="../assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener" data-region="487 1070 391 318,968 1070 391 318" data-note="第 5 帧为未采纳候选 H5 OFF 的停止视角（距目标 3.16 m，失败）；第 6 帧为保留父代 H4 OFF 的停止视角（距目标 0.39 m，成功）。"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>对照第 5、6 帧</a><a href="../assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener" data-region="1160 222 255 201" data-note="未采纳候选 H5 OFF 在第 70 步进入 3 m 目标区，第 73 步离开，第 75 步停在目标区外，距目标 3.16 m。"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>查看第 70–75 步</a></div>
+</div>
+<figure><a class="plate" href="../assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="../assets/landmarks.png" width="1440" height="1396" alt="图 12。A 对照保留父代 H4 OFF 的直达路线与未采纳候选 H5 OFF 的绕行路线，B 将距目标的测地线距离与下方六帧画面对齐。只有 H4 OFF 在目标区内停止。" loading="lazy" decoding="async"></a>
+<figcaption><strong>图 12。</strong>A 为俯视路线对比（蓝虚线 H4 OFF vs. 红实线 H5 OFF），B 为距目标距离曲线，1–6 为对应编号处的机器人视角。　<a href="../assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener">放大查看</a></figcaption></figure>
+</article>
+<article class="case-study" aria-labelledby="case-doorway">
+<div class="case-text">
+<div class="case-head"><div class="chapter">图 13 · 第 39 条指令</div><span class="case-tag adopted">正例 · 采纳 H6-A</span></div>
+<h3 id="case-doorway">运动中断后重新判断通路</h3>
+<p class="case-edit"><strong>修订背景（H5-A → H6-A）：</strong>H6-A 在交互层新增开场转向摘要与前进中断后的子句核对提示；在 100 题配对评测中，全集成功率从 46% 升至 53%，获得采纳。以下以第 39 条指令为例展示执行反馈如何介入决策。</p>
+<ul class="case-diff" aria-label="图 13 第 39 条指令轨迹对照">
+<li><i class="swatch dash-grey" aria-hidden="true"></i><div><strong>H4 High</strong><span class="role">早期父代</span></div><span><b>4.04 m · 失败</b><small>85 步 · 首道门后面壁停滞</small></span></li>
+<li><i class="swatch box-rust" aria-hidden="true"></i><div><strong>H5-A</strong><span class="role">直接父代</span></div><span><b>4.01 m · 失败</b><small>30 步 · 第二道门前过早停止</small></span></li>
+<li class="is-good"><i class="swatch solid-blue" aria-hidden="true"></i><div><strong>H6-A</strong><span class="role">采纳新版</span></div><span><b>2.48 m · 成功</b><small>38 步 · SPL 1.00 · 穿门停止</small></span></li>
+</ul>
+<p>指令要求连续穿过两道门，停在餐厅入口。同一处门廊前，H4 High 穿过第一道门后面壁停滞，父代 H5-A 避开了停滞却在第二道门前过早停止。</p>
+<p>H6-A 在第 25 步遭遇前进中断，交互层随即弹出中断核对提示；机器人在第 25–28 步（黄带）原地转向并重新观察，随后穿过第二道门，第 38 步在 2.48 m 处停止。</p>
+<p class="inference"><strong>原地转向期间，距目标距离保持不变。</strong>这一案例具体展示了物理执行反馈如何经由交互层重新进入冻结模型的决策过程，使其结合实际运动重估路线。</p>
+<div class="details-zoom"><a href="../assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener" data-region="720 129 716 582" data-note="黄色区间对应第 25–28 步：采纳新版 H6-A 收到中断提示后原地转向重观察，随后穿过第二道门，在第 38 步以 SPL 1.00 停止。"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>查看第 25–28 步</a><a href="../assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener" data-region="34 130 642 521" data-note="三代架构俯视轨迹对照：H4 High 受阻停滞（灰虚线），父代 H5-A 过早停止（橙方框），采纳新版 H6-A 穿过第二道门（深蓝实线）。"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>对照三代路线</a></div>
+</div>
+<figure><a class="plate" href="../assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="../assets/doorway.png" width="1440" height="1415" alt="图 13。路线和距离曲线对照早期父代 H4 High 受阻、直接父代 H5-A 过早停止和采纳新版 H6-A 抵达餐厅入口的过程。第 3 帧是运动中断处，第 4 帧为成功停止处。" loading="lazy" decoding="async"></a>
+<figcaption><strong>图 13。</strong>A 为三代架构俯视轨迹，B 为距目标距离曲线（黄带为 H6-A 中断后重观察区间，方块为 H5-A 停止处），1–6 为对应视角。　<a href="../assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener">放大查看</a></figcaption></figure>
+</article>
+<p class="note case-source">图中编号将路线、距离曲线与机器人视角一一对应。成功要求机器人主动停止，且停止点距目标的测地线距离严格小于 3 m。
+场景 · <a href="https://niessner.github.io/Matterport/">Matterport3D</a> · <a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">学术使用协议</a></p>
+<div class="finding"><h3>全集筛选为何依据完整任务结果</h3>
+<p>在全部 100 道任务上，H4 OFF 到 H5 OFF 的路点到达率从 83.4% 升至 88.3%，成功任务却从 41 道降至 38 道，系统因此保留了 H4 OFF；反过来，从 H5-A 到 H6-A，路点到达率仅从 87.6% 升至 88.5%，成功任务却从 46 道增至 53 道（新完成的 17 道任务中，有 14 道在 H5-A 下从未进入目标区）。</p>
+<p><strong>全集统计表明，局部路点到达率本身无法替代完整任务评测。</strong>ReHarness-Nav 依据完整轨迹的配对结果筛选架构——采纳有效修订进入下一代，同时保留未采纳候选的失败记录作为后续反例。</p></div>
+</section>
+<section id="transfer" class="block">
+<div class="label"><span>05</span>跨模型迁移</div>
+<h2>架构演化与跨模型迁移</h2>
+<p class="lead">在相同的 100 道任务上，我们统一采用高思考配置。先固定 DeepSeek，比较初始架构 H0 与演化架构 H6-A，再固定 H6-A，将导航模型换为 GPT-6.3 Astra。</p>
+<table class="outcomes">
+<caption>OpenNav-100 · 100 道任务<span>思考深度 · High</span></caption>
+<thead><tr><th scope="col">导航模型与架构</th><th aria-hidden="true"></th><th scope="col">成功</th><th scope="col">仅进区</th><th scope="col">未进区</th></tr></thead>
+<tbody>
+<tr><th scope="row">DeepSeek <span>H0</span></th><td aria-hidden="true"><i style="--win:35%;--entry:47%"></i></td><td>35</td><td>12</td><td>53</td></tr>
+<tr><th scope="row">DeepSeek <span>H6-A</span></th><td aria-hidden="true"><i style="--win:53%;--entry:56%"></i></td><td>53</td><td>3</td><td>44</td></tr>
+<tr><th scope="row">GPT-6.3 Astra <span>H6-A</span></th><td aria-hidden="true"><i style="--win:84%;--entry:85%"></i></td><td>84</td><td>1</td><td>15</td></tr>
+</tbody>
+</table>
+<div class="contrasts">
+<div><div class="chapter">固定 DeepSeek High · H0 → H6-A</div>
+<h3>成功率从 35% 提升至 53%</h3>
+<p>进入目标区的任务从 47 道增至 56 道，进区后未能成功停止的任务从 12 道降至 3 道。<strong>H6-A 既提高了目标区的到达率，也提高了进区后的停止成功率。</strong></p></div>
+<div><div class="chapter">固定 H6-A · DeepSeek → Astra</div>
+<h3>成功率从 53% 提升至 84%</h3>
+<p>沿用同一套架构，GPT-6.3 Astra High 完成了 84 道任务。仅 Astra 完成的 36 道中，有 33 道在 DeepSeek 下从未进入目标区。<strong>两种导航模型的主要差异出现在抵达目标区之前。</strong></p></div>
+</div>
+<details class="transfer-source"><summary>论文图 15 · 跨模型迁移与思考深度对照</summary>
+<p>图 15A 展示上文更换导航器的逐题结果。图 15B 考察另一组对照。固定 DeepSeek 并关闭思考时，H4 与 H6-A 的成功率分别为 41% 和 30%。开启高思考后，两者分别为 41% 和 53%。架构的相对表现随推理配置变化。</p>
+<figure class="evidence"><a class="plate" href="../assets/transfer.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="../assets/transfer.png" width="1600" height="778" loading="lazy" alt="同一组 100 道任务的配对结果。A 比较 H6-A 上的 DeepSeek High 和 Astra High，B 比较 DeepSeek 关闭思考时的 H4 和 H6-A。"></a>
+<figcaption>图 15 · A 固定 H6-A 更换导航模型。B 固定 DeepSeek OFF，对比 H4 与 H6-A。　<a href="../assets/transfer.png" aria-haspopup="dialog" target="_blank" rel="noopener">放大查看</a></figcaption></figure>
+</details>
+</section>
+<section id="release" class="block">
+<div class="label"><span>06</span>研究资源</div>
+<h2>从 <span class="hzero">H0</span> 出发</h2>
+<p class="lead">我们计划开放完整框架、原始架构 H0、配置示例和评测、回放、分析工具。研究者可从 H0 与空经验库出发，独立开展导航架构演化实验。</p>
+<a class="inline" href="https://github.com/Harvey-Will/ReHarness-Nav">项目仓库<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<p class="note">框架首版仅内置 H0。请自行配置模拟器与获许可的数据。榜单所用的 H6-A 计划单独开放。</p>
+<a class="boardlink" href="leaderboard/index.html">在 ReHarness-Bench 比较不同导航模型 →</a>
+<section class="block" id="figures">
+<h3>论文图件</h3>
+<figure><a class="plate" href="../assets/overview.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="../assets/overview.png" width="1800" height="657" loading="lazy" alt="三种配置、DeepSeek 架构演化和 OpenNav-100 上的跨方法对照。"></a>
+<figcaption><strong>图 1。</strong> 图中 H6 指 H6-A。中图在 H4 后启用高思考。右图外部基线来自 <a href="https://arxiv.org/html/2611.39306v1#S4.T2">RecurNav 表 2</a>，(r) 表示该文作者复现。各方法的模型、视角与动作上限有所不同，NE 采用反向刻度。</figcaption></figure>
+<div class="gallery"><a class="figlink" href="../assets/architecture.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>图 2</span><strong>总体架构</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="../assets/selection.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>图 4</span><strong>架构选择与经验继承</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="../assets/lineages.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>图 5</span><strong>多轮架构演化</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="../assets/landmarks.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>图 12</span><strong>路线选择与停止时机</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="../assets/doorway.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>图 13</span><strong>受阻后的重新观察</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a><a class="figlink" href="../assets/transfer.png" aria-haspopup="dialog" target="_blank" rel="noopener"><span>图 15</span><strong>跨模型部署的配对结果</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></a></div>
+</section>
+<div id="cite"><h3>论文</h3><cite>ReHarness-Nav：面向冻结视觉语言模型的可执行导航架构的递归自我改进</cite><p class="note" lang="en">Coming Soon</p></div>
+<h3>数据与来源</h3><p class="note">研究采用 <a href="https://github.com/jacobkrantz/VLN-CE">R2R-CE</a> · <a href="https://github.com/YanyuanQiao/Open-Nav">Open-Nav</a> · <a href="https://aihabitat.org/">Habitat</a> · <a href="https://niessner.github.io/Matterport/">Matterport3D</a>。场景数据与衍生信息受<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">Matterport 学术使用协议</a>约束。本站不分发数据集或场景文件。</p>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>ReHarness-Nav &nbsp; · &nbsp; Harvy-Will</span><a href="#top">回到顶部<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></footer>
+<dialog id="viewer" aria-labelledby="figtitle">
+<div class="toolbar"><strong id="figtitle"></strong><span id="counter"></span><div>
+<button id="previous" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button><button id="zoom" aria-pressed="false">放大</button><button id="close" autofocus aria-label="关闭">×</button></div></div>
+<div class="canvas" tabindex="0"><img alt="" draggable="false"></div><p id="legend" aria-live="polite"></p></dialog>
+</body></html>
