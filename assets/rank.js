@@ -1,7 +1,10 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const cn = document.documentElement.lang.startsWith('zh');
+const lang = cn ? 'zh' : 'en';
 const tr = (en, zh) => cn ? zh : en;
+let ready = false;
+const track = (name, data) => window.reharnessTrack?.(name, data ? { lang, ...data } : { lang });
 const boardUrl = $('link[rel="canonical"]').href;
 const head = [...document.querySelectorAll('.board button')];
 const rows = [...$('.board tbody').rows].map((el, index) => {
@@ -17,7 +20,7 @@ const rows = [...$('.board tbody').rows].map((el, index) => {
 });
 let metric = 0, direction = -1;
 const filtered = () => rows.filter(r => !$('#high').checked || r.effort === 'High');
-function sort(k, toggle) {
+function sort(k, toggle, fromUser = false) {
   direction = toggle && k === metric ? -direction : (k >= 5 ? 1 : -1);
   metric = k;
   const chosen = options[k];
@@ -44,6 +47,7 @@ function sort(k, toggle) {
   $('.fallback')?.remove();$('#notice').textContent='';
   revealColumn(head[k]);
   syncLinks();
+  if (ready && fromUser) track('rank-sort', { metric: keyNames[metric], dir: direction === 1 ? 'asc' : 'desc' });
 }
 function revealColumn(button) {
   const viewport = $('.rank-scroll');
@@ -55,7 +59,7 @@ function revealColumn(button) {
   else if (bounds.right > right) viewport.scrollLeft += bounds.right - right;
 }
 head.forEach(button => button.addEventListener('focus', () => revealColumn(button)));
-head.forEach((b,i) => b.addEventListener('click', () => sort(i,true)));
+head.forEach((b,i) => b.addEventListener('click', () => sort(i, true, true)));
 const chooser=$('.sorter'), trigger=$('#order'), menu=$('#options');
 const options=[...menu.children];
 function toggleSort(open, focus=false) {
@@ -67,7 +71,7 @@ function toggleSort(open, focus=false) {
 trigger.onclick=()=>toggleSort(menu.hidden);
 options.forEach((option,i)=>{
   option.tabIndex=-1;
-  option.onclick=()=>{sort(i);toggleSort(false,true)};
+  option.onclick=()=>{sort(i, false, true);toggleSort(false,true)};
 });
 chooser.addEventListener('keydown',e=>{
   const i=options.indexOf(document.activeElement);
@@ -80,7 +84,11 @@ chooser.addEventListener('keydown',e=>{
 });
 document.addEventListener('pointerdown',e=>{if(!chooser.contains(e.target))toggleSort(false)});
 chooser.addEventListener('focusout',()=>setTimeout(()=>{if(!chooser.contains(document.activeElement))toggleSort(false)},0));
-$('#high').onchange = () => { direction *= -1; sort(metric,true); };
+$('#high').onchange = () => {
+  direction *= -1;
+  sort(metric, true, false);
+  if (ready) track('rank-filter', { high_only: $('#high').checked });
+};
 const pairCounts = [75,50,48,35,29,29,21,49,48,35,29,29,21,32,28,25,21,18,27,25,23,18,23,19,13,17,12,13];
 const both = rows.map(()=>[]);
 let k=0;
@@ -92,7 +100,10 @@ const picks=[2,3].map((value,n)=>{
   const el=label(box,'select','', '');
   rows.forEach((r,i)=>el.add(new Option(r.name+' · '+r.effort,String(i))));
   el.selectedIndex=value;
-  el.onchange=displayPair;
+  el.onchange=()=>{
+    displayPair();
+    if (ready) track('pair-compare-select', { pair: picks.map(p=>p.selectedIndex).join('-') });
+  };
   return el;
 });
 function displayPair(){
@@ -146,17 +157,25 @@ function expand(){
   syncLinks();
 }
 addEventListener('hashchange',expand);
+let pairsOpen = false;
 $('#pairs').hidden=false;
 $('#pairs').open=state.get('compare')==='1';
-$('#pairs').ontoggle=syncLinks;
+$('#pairs').ontoggle=()=>{
+  syncLinks();
+  const open = $('#pairs').open;
+  if (ready && open !== pairsOpen) {
+    pairsOpen = open;
+    track(open ? 'pair-compare-open' : 'pair-compare-close');
+  }
+};
 $('#high').checked=state.get('high')==='1';
 const reverse=document.createElement('button');
 reverse.id='reverse';
-reverse.onclick=()=>sort(metric,true);
+reverse.onclick=()=>sort(metric, true, true);
 chooser.after(reverse);
 metric=Math.max(0,fromQuery);
 direction=state.get('dir')==='asc'?-1:state.get('dir')==='desc'?1:metric>=5?-1:1;
-sort(metric,true);
+sort(metric,true,false);
 displayPair();
 function summary() {
   const lines=[...$('.board tbody').rows].filter(el=>!el.hidden).map(el=>{
@@ -169,8 +188,15 @@ function summary() {
 }
 $('#copy').onclick=async()=>{
   const txt=summary();
-  try {await navigator.clipboard.writeText(txt); $('#notice').textContent=tr('Current ranking copied.','已复制当前排名。');}
-  catch {const area=$('.fallback') || label($('.join'),'textarea','fallback','');area.value=txt;area.select();$('#notice').textContent=tr('Select and copy the text.','请手动复制选中的文字。');}
+  try {
+    await navigator.clipboard.writeText(txt);
+    $('#notice').textContent=tr('Current ranking copied.','已复制当前排名。');
+    track('copy-summary');
+  } catch {
+    const area=$('.fallback') || label($('.join'),'textarea','fallback','');
+    area.value=txt;area.select();
+    $('#notice').textContent=tr('Select and copy the text.','请手动复制选中的文字。');
+  }
 };
 const zoomPanel=label($('#cost figure'),'div','zoompanel','');
 $('#cost figcaption').before(zoomPanel);
@@ -207,31 +233,46 @@ function detail(on){
 }
 detail(state.get('zoom')==='1');
 const zoomed = () => $('#magnify').ariaPressed === 'true';
-$('#magnify').onclick = () => detail(!zoomed());
+$('#magnify').onclick = () => {
+  const next = !zoomed();
+  detail(next);
+  if (ready) track(next ? 'cost-zoom-open' : 'cost-zoom-close');
+};
 compactBars.addEventListener('change', () => detail(zoomed()));
 expand();
+pairsOpen = $('#pairs').open;
+ready = true;
 $('#save').onclick=()=>{
-  const c=document.createElement('canvas'); c.width=1440; c.height=(323+64*rows.length)*2;
-  const ctx=c.getContext('2d');ctx.scale(2,2);
-  function text(s,x,y,sz,color='#10263c',weight=600,align='left') {
-    ctx.fillStyle=color;ctx.textAlign=align;ctx.font=weight+' '+sz+'px "Segoe UI", "Microsoft YaHei", sans-serif';ctx.fillText(s,x,y);
+  try {
+    const c=document.createElement('canvas'); c.width=1440; c.height=(323+64*rows.length)*2;
+    const ctx=c.getContext('2d');
+    if(!ctx) throw new Error('canvas');
+    ctx.scale(2,2);
+    function text(s,x,y,sz,color='#10263c',weight=600,align='left') {
+      ctx.fillStyle=color;ctx.textAlign=align;ctx.font=weight+' '+sz+'px "Segoe UI", "Microsoft YaHei", sans-serif';ctx.fillText(s,x,y);
+    }
+    ctx.fillStyle='#f4fbfb';ctx.fillRect(0,0,720,c.height/2);
+    ctx.fillStyle='#10263c';ctx.fillRect(0,0,720,160);
+    text('ReHarness-Bench    /    v0.1.0   ·   H6-A',34,42,18,'#88ead8');
+    text(tr('Embodied Navigation Leaderboard for VLMs','具身机器人导航 VLM 性能榜单'),34,93,27,'white',700);
+    text(tr('R2R-CE · OpenNav-100    ·    100 instructions    ·    Ranked by success rate','R2R-CE · OpenNav-100    ·    100 条指令    ·    按导航成功率排名'),34,133,17,'#dceaf5');
+    text(tr('Navigator','导航模型'),64,201,17);text('SR',568,201,17,'#10263c',600,'right');text('SPL',684,201,17,'#10263c',600,'right');
+    rows.forEach((r,i)=>{
+      const y=243+i*64;
+      text(i+1,30,y,17,'#526778');text(r.name+' · '+r.effort,64,y,20);
+      text(r.vals[0],568,y,23,'#00796f',700,'right');text(r.vals[1],684,y,20,'#294b61',600,'right');
+      ctx.fillStyle='#dce8e8';ctx.fillRect(64,y+15,620,6);ctx.fillStyle=i?'#008574':'#d38b19';ctx.fillRect(64,y+15,6.2*r.numbers[0],6);
+    });
+    text(tr('Fixed H6-A  ·  Offline Habitat replay  ·  100 / 100 per configuration','固定 H6-A  ·  Habitat 离线回放  ·  每组 100 / 100'),32,253+64*rows.length,17);
+    text(boardUrl,32,291+64*rows.length,18,'#00796f');
+    const dataUrl=c.toDataURL('image/png');
+    if(!dataUrl.startsWith('data:image/png')) throw new Error('png');
+    const link=document.createElement('a');link.href=dataUrl;link.download='ReHarness-Bench-v0.1.0-'+(cn?'zh':'en')+'.png';link.click();
+    $('#notice').textContent=tr('Full SR ranking exported.','已生成完整成功率榜单。');
+    track('export-png');
+  } catch {
+    $('#notice').textContent=tr('Export failed.','导出失败，请重试。');
   }
-  ctx.fillStyle='#f4fbfb';ctx.fillRect(0,0,720,c.height/2);
-  ctx.fillStyle='#10263c';ctx.fillRect(0,0,720,160);
-  text('ReHarness-Bench    /    v0.1.0   ·   H6-A',34,42,18,'#88ead8');
-  text(tr('Embodied Navigation Leaderboard for VLMs','具身机器人导航 VLM 性能榜单'),34,93,27,'white',700);
-  text(tr('R2R-CE · OpenNav-100    ·    100 instructions    ·    Ranked by success rate','R2R-CE · OpenNav-100    ·    100 条指令    ·    按导航成功率排名'),34,133,17,'#dceaf5');
-  text(tr('Navigator','导航模型'),64,201,17);text('SR',568,201,17,'#10263c',600,'right');text('SPL',684,201,17,'#10263c',600,'right');
-  rows.forEach((r,i)=>{
-    const y=243+i*64;
-    text(i+1,30,y,17,'#526778');text(r.name+' · '+r.effort,64,y,20);
-    text(r.vals[0],568,y,23,'#00796f',700,'right');text(r.vals[1],684,y,20,'#294b61',600,'right');
-    ctx.fillStyle='#dce8e8';ctx.fillRect(64,y+15,620,6);ctx.fillStyle=i?'#008574':'#d38b19';ctx.fillRect(64,y+15,6.2*r.numbers[0],6);
-  });
-  text(tr('Fixed H6-A  ·  Offline Habitat replay  ·  100 / 100 per configuration','固定 H6-A  ·  Habitat 离线回放  ·  每组 100 / 100'),32,253+64*rows.length,17);
-  text(boardUrl,32,291+64*rows.length,18,'#00796f');
-  const link=document.createElement('a');link.href=c.toDataURL();link.download='ReHarness-Bench-v0.1.0-'+(cn?'zh':'en')+'.png';link.click();
-  $('#notice').textContent=tr('Full SR ranking exported.','已生成完整成功率榜单。');
 };
 document.querySelectorAll('.tools,.filters,.actions').forEach(e=>e.hidden=false);
 
@@ -247,88 +288,93 @@ document.querySelectorAll('.paper figure').forEach(fig=>{
   const panel=fig.closest('section');
   const svg=fig.querySelector('svg.wide') || fig.querySelector('svg');
   panel.querySelector('.export').onclick=async()=>{
-    const ns='http://www.w3.org/2000/svg';
-    const el=(tag,attrs,text)=>{
-      const node=document.createElementNS(ns,tag);
-      for(const [k,v] of Object.entries(attrs||{})) node.setAttribute(k,String(v));
-      if(text!==undefined) node.textContent=text;
-      return node;
-    };
-    const clone=svg.cloneNode(true);
-    clone.querySelectorAll('[tabindex]').forEach(n=>n.removeAttribute('tabindex'));
-    const embeds=[];
-    for(const mark of clone.querySelectorAll('image')) {
-      const image=new Image();
-      image.src=mark.getAttribute('href');
-      await image.decode();
-      const c=document.createElement('canvas');
-      c.width=c.height=192;
-      c.getContext('2d').drawImage(image,0,0,c.width,c.height);
-      const id=embeds.push(c.toDataURL())-1;
-      mark.removeAttribute('href');
-      mark.setAttribute('data-embed',String(id));
-    }
-    const sans='-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif';
-    const serif='Charter,"Bitstream Charter",Georgia,"Times New Roman","Songti SC",SimSun,serif';
-    const padX=28,topH=76,plotW=Number(clone.getAttribute('width'))||1040,plotH=Number(clone.getAttribute('height'))||410;
-    const figcap=fig.querySelector('figcaption');
-    let capText='';
-    if(figcap){
-      const cc=figcap.cloneNode(true);
-      cc.querySelectorAll('a').forEach(a=>a.remove());
-      capText=cc.textContent.replace(/\s+/g,' ').trim();
-    }
-    const botH=capText?54:24;
-    const totalW=plotW+padX*2,totalH=topH+plotH+botH;
-    const out=el('svg',{xmlns:ns,viewBox:`0 0 ${totalW} ${totalH}`,width:totalW,height:totalH,'font-family':sans,role:'img','aria-label':svg.getAttribute('aria-label')||''});
-    const defs=el('defs');
-    defs.append(el('style',{},'text{font-variant-numeric:tabular-nums}'));
-    const origDefs=clone.querySelector('defs');
-    if(origDefs){
-      while(origDefs.firstChild) defs.append(origDefs.firstChild);
-      origDefs.remove();
-    }
-    out.append(defs);
-    out.append(el('rect',{x:0,y:0,width:totalW,height:totalH,fill:'#ffffff'}));
-    out.append(el('rect',{x:0.5,y:0.5,width:totalW-1,height:totalH-1,rx:13,fill:'#ffffff',stroke:'#d8e4e9','stroke-width':1}));
+    try {
+      const ns='http://www.w3.org/2000/svg';
+      const el=(tag,attrs,text)=>{
+        const node=document.createElementNS(ns,tag);
+        for(const [k,v] of Object.entries(attrs||{})) node.setAttribute(k,String(v));
+        if(text!==undefined) node.textContent=text;
+        return node;
+      };
+      const clone=svg.cloneNode(true);
+      clone.querySelectorAll('[tabindex]').forEach(n=>n.removeAttribute('tabindex'));
+      const embeds=[];
+      for(const mark of clone.querySelectorAll('image')) {
+        const image=new Image();
+        image.src=mark.getAttribute('href');
+        await image.decode();
+        const c=document.createElement('canvas');
+        c.width=c.height=192;
+        const ctx=c.getContext('2d');
+        if(!ctx) throw new Error('canvas');
+        ctx.drawImage(image,0,0,c.width,c.height);
+        const id=embeds.push(c.toDataURL())-1;
+        mark.removeAttribute('href');
+        mark.setAttribute('data-embed',String(id));
+      }
+      const sans='-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif';
+      const serif='Charter,"Bitstream Charter",Georgia,"Times New Roman","Songti SC",SimSun,serif';
+      const padX=28,topH=76,plotW=Number(clone.getAttribute('width'))||1040,plotH=Number(clone.getAttribute('height'))||410;
+      const figcap=fig.querySelector('figcaption');
+      let capText='';
+      if(figcap){
+        const cc=figcap.cloneNode(true);
+        cc.querySelectorAll('a').forEach(a=>a.remove());
+        capText=cc.textContent.replace(/\s+/g,' ').trim();
+      }
+      const botH=capText?54:24;
+      const totalW=plotW+padX*2,totalH=topH+plotH+botH;
+      const out=el('svg',{xmlns:ns,viewBox:`0 0 ${totalW} ${totalH}`,width:totalW,height:totalH,'font-family':sans,role:'img','aria-label':svg.getAttribute('aria-label')||''});
+      const defs=el('defs');
+      defs.append(el('style',{},'text{font-variant-numeric:tabular-nums}'));
+      const origDefs=clone.querySelector('defs');
+      if(origDefs){
+        while(origDefs.firstChild) defs.append(origDefs.firstChild);
+        origDefs.remove();
+      }
+      out.append(defs);
+      out.append(el('rect',{x:0,y:0,width:totalW,height:totalH,fill:'#ffffff'}));
+      out.append(el('rect',{x:0.5,y:0.5,width:totalW-1,height:totalH-1,rx:13,fill:'#ffffff',stroke:'#d8e4e9','stroke-width':1}));
 
-    const h2=panel.querySelector('h2');
-    const numEl=h2?.querySelector('span');
-    const numTxt=numEl?numEl.textContent.trim():'';
-    const h2Clone=h2?h2.cloneNode(true):null;
-    h2Clone?.querySelector('span')?.remove();
-    const headingTxt=(h2Clone?h2Clone.textContent.trim():svg.getAttribute('aria-label')||'').replace(/\s+/g,' ');
+      const h2=panel.querySelector('h2');
+      const numEl=h2?.querySelector('span');
+      const numTxt=numEl?numEl.textContent.trim():'';
+      const h2Clone=h2?h2.cloneNode(true):null;
+      h2Clone?.querySelector('span')?.remove();
+      const headingTxt=(h2Clone?h2Clone.textContent.trim():svg.getAttribute('aria-label')||'').replace(/\s+/g,' ');
 
-    let titleX=padX;
-    if(numTxt){
-      out.append(el('text',{x:padX,y:45,'font-family':'Arial,sans-serif','font-size':13,'font-weight':600,'letter-spacing':'0.08em',fill:'#00796f'},numTxt));
-      out.append(el('line',{x1:padX+31,y1:31,x2:padX+31,y2:48,stroke:'#8cbbb5','stroke-width':1}));
-      titleX=padX+46;
-    }
-    out.append(el('text',{x:titleX,y:48,'font-family':serif,'font-size':27,'font-weight':500,'letter-spacing':cn?'0.005em':'-0.02em',fill:'#10263c'},headingTxt));
+      let titleX=padX;
+      if(numTxt){
+        out.append(el('text',{x:padX,y:45,'font-family':'Arial,sans-serif','font-size':13,'font-weight':600,'letter-spacing':'0.08em',fill:'#00796f'},numTxt));
+        out.append(el('line',{x1:padX+31,y1:31,x2:padX+31,y2:48,stroke:'#8cbbb5','stroke-width':1}));
+        titleX=padX+46;
+      }
+      out.append(el('text',{x:titleX,y:48,'font-family':serif,'font-size':27,'font-weight':500,'letter-spacing':cn?'0.005em':'-0.02em',fill:'#10263c'},headingTxt));
 
-    const brand=el('text',{x:totalW-padX,y:45,'text-anchor':'end','font-family':sans,'font-size':12.5,'font-weight':500,fill:'#526778'});
-    brand.append(el('tspan',{'font-weight':650,fill:'#10263c'},'ReHarness'));
-    brand.append(el('tspan',{'font-weight':650,fill:'#00796f'},'-Bench'));
-    brand.append(el('tspan',{},' · v0.1.0 · H6-A · OpenNav-100'));
-    out.append(brand);
+      const brand=el('text',{x:totalW-padX,y:45,'text-anchor':'end','font-family':sans,'font-size':12.5,'font-weight':500,fill:'#526778'});
+      brand.append(el('tspan',{'font-weight':650,fill:'#10263c'},'ReHarness'));
+      brand.append(el('tspan',{'font-weight':650,fill:'#00796f'},'-Bench'));
+      brand.append(el('tspan',{},' · v0.1.0 · H6-A · OpenNav-100'));
+      out.append(brand);
 
-    const plotGroup=el('g',{transform:`translate(${padX},${topH})`});
-    while(clone.firstChild) plotGroup.append(clone.firstChild);
-    out.append(plotGroup);
+      const plotGroup=el('g',{transform:`translate(${padX},${topH})`});
+      while(clone.firstChild) plotGroup.append(clone.firstChild);
+      out.append(plotGroup);
 
-    if(capText){
-      const ruleY=topH+plotH+14;
-      out.append(el('line',{x1:padX,y1:ruleY,x2:totalW-padX,y2:ruleY,stroke:'#e6edf0','stroke-width':1}));
-      out.append(el('text',{x:padX,y:ruleY+24,'font-family':sans,'font-size':13.5,fill:'#526778'},capText));
-    }
+      if(capText){
+        const ruleY=topH+plotH+14;
+        out.append(el('line',{x1:padX,y1:ruleY,x2:totalW-padX,y2:ruleY,stroke:'#e6edf0','stroke-width':1}));
+        out.append(el('text',{x:padX,y:ruleY+24,'font-family':sans,'font-size':13.5,fill:'#526778'},capText));
+      }
 
-    const xml=new XMLSerializer().serializeToString(out).replace(/data-embed="(\d+)"/g,(_,i)=>'href="'+embeds[Number(i)]+'"');
-    const link=document.createElement('a');
-    link.download='ReHarness-Bench-v0.1.0-'+panel.id+'-'+(cn?'zh':'en')+'.svg';
-    link.href=URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+xml],{type:'image/svg+xml;charset=utf-8'}));
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+      const xml=new XMLSerializer().serializeToString(out).replace(/data-embed="(\d+)"/g,(_,i)=>'href="'+embeds[Number(i)]+'"');
+      const link=document.createElement('a');
+      link.download='ReHarness-Bench-v0.1.0-'+panel.id+'-'+(cn?'zh':'en')+'.svg';
+      link.href=URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+xml],{type:'image/svg+xml;charset=utf-8'}));
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+      track('export-svg', { chart: panel.id });
+    } catch {}
   };
 });
 const tip=label(document.body,'div','hint','');
