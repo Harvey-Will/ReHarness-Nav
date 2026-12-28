@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self' https://cloud.umami.is; connect-src https://gateway.umami.is https://api-gateway.umami.dev https://cloud.umami.is; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>ReHarness-Nav — 具身导航的递归自我改进</title>
 <meta name="description" content="ReHarness-Nav 依据导航经验递归改进可执行导航架构。固定 DeepSeek High，在 OpenNav-100 上从 H0 到 H6-A，成功率从 35% 提升至 53%，输出 Token 减少 48.58%。">
 <link rel="canonical" href="https://harvey-will.github.io/ReHarness-Nav/zh/">
@@ -30,14 +30,15 @@
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script defer src="../assets/viewer.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="786f6333-288d-45c4-9156-327e07181a65" data-domains="harvey-will.github.io"></script>
 </head>
 <body id="top" class="research">
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav"><a class="brand" href="#top"><img src="../assets/mark.svg" width="34" height="34" alt="">ReHarness-Nav</a>
-<div class="tabs"><a aria-current="page" href="index.html">RSI 研究</a><a  href="leaderboard/index.html">ReHarness-Bench 榜单</a></div>
+<div class="tabs"><a aria-current="page" href="index.html">RSI 研究</a><a  href="leaderboard/index.html" data-umami-event="nav-bench" data-umami-event-pos="tab-zh">ReHarness-Bench 榜单</a></div>
 <nav aria-label="章节导航"><a href="#method">方法</a><a href="#results">结果</a><a href="#cases">案例</a><a href="#transfer">迁移</a><a href="#release">资源</a></nav>
-<a class="repo-link" href="https://github.com/Harvey-Will/ReHarness-Nav" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 GitHub 仓库" title="在新标签页打开 GitHub 仓库"><img src="../assets/github.svg" width="20" height="20" alt=""><span>GitHub</span></a>
-<a class="language" href="../index.html" lang="en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+<a class="repo-link" href="https://github.com/Harvey-Will/ReHarness-Nav" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 GitHub 仓库" title="在新标签页打开 GitHub 仓库" data-umami-event="github-click" data-umami-event-pos="header-zh-research"><img src="../assets/github.svg" width="20" height="20" alt=""><span>GitHub</span></a>
+<a class="language" href="../index.html" lang="en" data-umami-event="lang-switch" data-umami-event-to="en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
 </div></header>
 <main id="main">
 <section class="hero" id="overview" aria-labelledby="title">
@@ -222,9 +223,9 @@
 <div class="label"><span>06</span>研究资源</div>
 <h2>从 <span class="hzero">H0</span> 出发</h2>
 <p class="lead">我们计划开放完整框架、原始架构 H0、配置示例和评测、回放、分析工具。研究者可从 H0 与空经验库出发，独立开展导航架构演化实验。</p>
-<a class="inline" href="https://github.com/Harvey-Will/ReHarness-Nav">项目仓库<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a class="inline" href="https://github.com/Harvey-Will/ReHarness-Nav" data-umami-event="github-click" data-umami-event-pos="release-zh">项目仓库<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
 <p class="note">框架首版仅内置 H0。请自行配置模拟器与获许可的数据。榜单所用的 H6-A 计划单独开放。</p>
-<a class="boardlink" href="leaderboard/index.html">在 ReHarness-Bench 比较不同导航模型 →</a>
+<a class="boardlink" href="leaderboard/index.html" data-umami-event="nav-bench" data-umami-event-pos="cta-zh">在 ReHarness-Bench 比较不同导航模型 →</a>
 <section class="block" id="figures">
 <h3>论文图件</h3>
 <figure><a class="plate" href="../assets/overview.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="../assets/overview.png" width="1800" height="657" loading="lazy" alt="三种配置、DeepSeek 架构演化和 OpenNav-100 上的跨方法对照。"></a>

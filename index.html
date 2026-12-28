@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self' https://cloud.umami.is; connect-src https://gateway.umami.is https://api-gateway.umami.dev https://cloud.umami.is; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>ReHarness-Nav — Recursive Self-Improvement for Embodied Navigation</title>
 <meta name="description" content="ReHarness-Nav revises the navigation harness from execution experience. With DeepSeek High on OpenNav-100, success rose from 35% to 53% while output tokens fell by 48.58% from H0 to H6-A.">
 <link rel="canonical" href="https://harvey-will.github.io/ReHarness-Nav/">
@@ -30,14 +30,15 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/viewer.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="786f6333-288d-45c4-9156-327e07181a65" data-domains="harvey-will.github.io"></script>
 </head>
 <body id="top" class="research">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap nav"><a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="34" alt="">ReHarness-Nav</a>
-<div class="tabs"><a aria-current="page" href="index.html">RSI Research</a><a  href="leaderboard/index.html">ReHarness-Bench</a></div>
+<div class="tabs"><a aria-current="page" href="index.html">RSI Research</a><a  href="leaderboard/index.html" data-umami-event="nav-bench" data-umami-event-pos="tab-en">ReHarness-Bench</a></div>
 <nav aria-label="Sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#cases">Cases</a><a href="#transfer">Transfer</a><a href="#release">Resources</a></nav>
-<a class="repo-link" href="https://github.com/Harvey-Will/ReHarness-Nav" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository (opens in a new tab)" title="GitHub repository (opens in a new tab)"><img src="assets/github.svg" width="20" height="20" alt=""><span>GitHub</span></a>
-<a class="language" href="zh/index.html" lang="zh-Hans"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>简体中文</a>
+<a class="repo-link" href="https://github.com/Harvey-Will/ReHarness-Nav" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository (opens in a new tab)" title="GitHub repository (opens in a new tab)" data-umami-event="github-click" data-umami-event-pos="header-en-research"><img src="assets/github.svg" width="20" height="20" alt=""><span>GitHub</span></a>
+<a class="language" href="zh/index.html" lang="zh-Hans" data-umami-event="lang-switch" data-umami-event-to="zh"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>简体中文</a>
 </div></header>
 <main id="main">
 <section class="hero" id="overview" aria-labelledby="title">
@@ -222,9 +223,9 @@ Scenes · <a href="https://niessner.github.io/Matterport/">Matterport3D</a> · <
 <div class="label"><span>06</span>Resources</div>
 <h2>Start from <span class="hzero">H0</span></h2>
 <p class="lead">We plan to release the ReHarness-Nav framework with the original H0 harness, example configurations and tools for evaluation, replay and analysis. Researchers can start independent experiments with H0 and an empty experience library.</p>
-<a class="inline" href="https://github.com/Harvey-Will/ReHarness-Nav">Project repository<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a class="inline" href="https://github.com/Harvey-Will/ReHarness-Nav" data-umami-event="github-click" data-umami-event-pos="release-en">Project repository<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
 <p class="note">The first framework release will include H0 only. Bring your own simulator and licensed data. The H6-A benchmark harness is planned as a separate release.</p>
-<a class="boardlink" href="leaderboard/index.html">Compare navigators on ReHarness-Bench →</a>
+<a class="boardlink" href="leaderboard/index.html" data-umami-event="nav-bench" data-umami-event-pos="cta-en">Compare navigators on ReHarness-Bench →</a>
 <section class="block" id="figures">
 <h3>Figures from the paper</h3>
 <figure><a class="plate" href="assets/overview.png" aria-haspopup="dialog" target="_blank" rel="noopener"><img src="assets/overview.png" width="1800" height="657" loading="lazy" alt="Three configurations, DeepSeek harness revisions and a comparison with other navigation methods on OpenNav-100."></a>
